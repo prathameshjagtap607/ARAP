@@ -53,6 +53,11 @@ class ReviewerFeedbackResponse(BaseModel):
     reviewer_override: dict
 
 
+class MarkReviewedResponse(BaseModel):
+    reviewed: bool
+    reviewed_at: str
+
+
 class ShareLinkRequest(BaseModel):
     client_id: uuid.UUID
     expires_in_days: int

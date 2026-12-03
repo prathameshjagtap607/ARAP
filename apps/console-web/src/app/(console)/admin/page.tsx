@@ -109,9 +109,15 @@ export default function AdminPage() {
   }, []);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div className="flex items-center justify-between">
-        <h1 className="text-lg font-semibold text-slate-800">Admin</h1>
+        <div>
+          <p className="text-xs font-bold tracking-widest text-brand-600 uppercase mb-1">Workspace</p>
+          <h1 className="text-2xl font-semibold text-slate-800 flex items-center gap-2">
+            <span>⚙️</span> Admin
+          </h1>
+          <div className="h-1 w-12 mt-3 rounded-full bg-gradient-to-r from-brand-500 to-sky-400" />
+        </div>
       </div>
 
       <div className="grid grid-cols-1 gap-4">
@@ -123,7 +129,7 @@ export default function AdminPage() {
           <h2 className="text-base font-semibold text-slate-800">Users</h2>
           <button
             onClick={() => setShowCreateUserForm((prev) => !prev)}
-            className="px-4 py-2 bg-slate-900 text-white font-medium rounded-lg hover:bg-slate-800 text-sm"
+            className="px-4 py-2 bg-gradient-to-r from-brand-600 to-brand-500 text-white font-medium rounded-lg hover:from-brand-700 hover:to-brand-600 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all text-sm"
           >
             {showCreateUserForm ? 'Cancel' : '+ Create User'}
           </button>
@@ -132,7 +138,7 @@ export default function AdminPage() {
         {showCreateUserForm && (
           <form
             onSubmit={handleCreateUser}
-            className="rounded-lg border border-slate-200 bg-slate-50 p-4 flex flex-wrap gap-3 items-end"
+            className="rounded-xl border border-slate-200 bg-white p-4 flex flex-wrap gap-3 items-end shadow-card"
           >
             <div className="flex flex-col gap-1">
               <label className="text-xs font-medium text-slate-600">Email</label>
@@ -171,7 +177,7 @@ export default function AdminPage() {
             <button
               type="submit"
               disabled={createUserLoading}
-              className="px-4 py-2 text-sm font-medium rounded bg-slate-900 text-white hover:bg-slate-800 disabled:opacity-50"
+              className="px-4 py-2 text-sm font-medium rounded-lg bg-gradient-to-r from-brand-600 to-brand-500 text-white hover:from-brand-700 hover:to-brand-600 shadow-sm transition-colors disabled:opacity-50"
             >
               {createUserLoading ? 'Creating…' : 'Create'}
             </button>
@@ -182,7 +188,7 @@ export default function AdminPage() {
         )}
 
         {userActionError && (
-          <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3">
+          <div className="rounded-xl border border-red-200 border-l-4 border-l-red-500 bg-red-50 px-4 py-3 shadow-card">
             <p className="text-sm font-medium text-red-900">{userActionError}</p>
           </div>
         )}
@@ -193,13 +199,14 @@ export default function AdminPage() {
           </div>
         ) : users.length === 0 ? (
           <div className="text-center py-8 text-slate-500">
+            <div className="text-4xl mb-3 opacity-30">👤</div>
             <p>No users found</p>
           </div>
         ) : (
-          <div className="rounded-lg border border-slate-200 bg-white overflow-hidden overflow-x-auto">
+          <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden overflow-x-auto shadow-card hover:shadow-card-hover transition-shadow">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50">
+                <tr className="border-b border-slate-200 bg-gradient-to-r from-brand-50/60 to-white">
                   <th className="px-6 py-3 text-left font-semibold text-slate-900">Email</th>
                   <th className="px-6 py-3 text-left font-semibold text-slate-900">Role</th>
                   <th className="px-6 py-3 text-left font-semibold text-slate-900">Joined</th>
@@ -214,7 +221,7 @@ export default function AdminPage() {
                   const isBusy = userActionLoadingId === u.id;
 
                   return (
-                    <tr key={u.id} className="border-b border-slate-200 hover:bg-slate-50">
+                    <tr key={u.id} className="border-b border-slate-100 odd:bg-white even:bg-slate-50/50 hover:bg-brand-50/40 transition-colors">
                       <td className="px-6 py-4 text-slate-900 font-medium">{u.email}</td>
                       <td className="px-6 py-4">
                         {isEditing ? (

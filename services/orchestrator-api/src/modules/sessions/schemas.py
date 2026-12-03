@@ -111,6 +111,7 @@ class SessionListItem(BaseModel):
     created_at: datetime
     started_at: datetime | None
     submitted_at: datetime | None
+    reviewed: bool = False
 
     model_config = {"from_attributes": True}
 

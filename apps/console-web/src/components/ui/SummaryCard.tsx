@@ -6,15 +6,16 @@ interface SummaryCardProps {
 
 export function SummaryCard({ label, value, delta }: SummaryCardProps) {
   return (
-    <div className="bg-white rounded-lg border border-slate-200 p-4 space-y-1">
-      <p className="text-xs text-slate-500">{label}</p>
-      <p className="text-2xl font-semibold text-slate-800">{value}</p>
+    <div className="bg-white rounded-xl border border-slate-200 p-4 space-y-1.5 shadow-card hover:shadow-card-hover transition-shadow duration-200">
+      <p className="text-xs font-medium text-slate-500 tracking-wide uppercase">{label}</p>
+      <p className="text-2xl font-bold text-slate-900">{value}</p>
       {delta && (
         <p
-          className={`text-xs ${
+          className={`text-xs font-semibold inline-flex items-center gap-1 ${
             delta.startsWith("-") ? "text-red-500" : "text-emerald-600"
           }`}
         >
+          <span>{delta.startsWith("-") ? "↓" : "↑"}</span>
           {delta}
         </p>
       )}

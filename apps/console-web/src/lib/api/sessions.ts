@@ -11,6 +11,7 @@ export interface SessionItem {
   created_at: string;
   started_at: string | null;
   submitted_at: string | null;
+  reviewed: boolean;
 }
 
 export interface CompositeScore {
@@ -132,6 +133,15 @@ export interface ReviewerFeedbackInput {
 
 export interface ReviewerFeedbackResult {
   reviewer_override: Record<string, unknown>;
+}
+
+export interface MarkReviewedResult {
+  reviewed: boolean;
+  reviewed_at: string;
+}
+
+export async function markSessionReviewed(sessionId: string): Promise<MarkReviewedResult> {
+  return apiFetch(`/reports/${sessionId}/mark-reviewed`, { method: 'PATCH' });
 }
 
 export async function submitReviewerFeedback(

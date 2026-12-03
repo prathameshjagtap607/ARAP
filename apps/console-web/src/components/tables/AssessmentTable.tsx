@@ -36,11 +36,12 @@ export default function AssessmentTable({
 
   if (assessments.length === 0) {
     return (
-      <div className="text-center py-12">
-        <p className="text-slate-600 mb-4">No assessments yet</p>
+      <div className="text-center py-12 rounded-xl border border-slate-200 bg-white shadow-card">
+        <div className="text-4xl mb-3 opacity-30">📋</div>
+        <p className="text-slate-500 mb-4">No assessments yet</p>
         <Link
           href="/assessments/create"
-          className="inline-block px-4 py-2 bg-slate-900 text-white font-medium rounded-lg hover:bg-slate-800"
+          className="inline-block px-4 py-2 bg-brand-600 text-white font-medium rounded-lg hover:bg-brand-700 shadow-sm transition-colors"
         >
           Create First Assessment
         </Link>
@@ -49,9 +50,9 @@ export default function AssessmentTable({
   }
 
   return (
-    <div className="overflow-x-auto border border-slate-200 rounded-lg">
+    <div className="overflow-x-auto border border-slate-200 rounded-2xl bg-white shadow-card hover:shadow-card-hover transition-shadow">
       <table className="w-full">
-        <thead className="bg-slate-50 border-b border-slate-200">
+        <thead className="bg-gradient-to-r from-brand-50/60 to-white border-b border-slate-200">
           <tr>
             <th className="px-6 py-3 text-left text-sm font-semibold text-slate-900">
               Job Title
@@ -74,7 +75,7 @@ export default function AssessmentTable({
           {assessments.map((assessment) => (
             <tr
               key={assessment.id}
-              className="border-b border-slate-200 hover:bg-slate-50"
+              className="border-b border-slate-100 odd:bg-white even:bg-slate-50/50 hover:bg-brand-50/40 transition-colors"
             >
               <td className="px-6 py-4 text-sm text-slate-900 font-medium">
                 {assessment.title}

@@ -18,12 +18,12 @@ import {
 import { ChartCardProps } from "@/lib/types/dashboard";
 
 const COLORS = [
-  "#3b82f6",
-  "#ef4444",
+  "#6366f1",
+  "#06b6d4",
   "#10b981",
   "#f59e0b",
-  "#8b5cf6",
   "#ec4899",
+  "#8b5cf6",
 ];
 
 export default function ChartCard({
@@ -39,7 +39,7 @@ export default function ChartCard({
   if (loading) {
     return (
       <div
-        className="rounded-lg border border-slate-200 bg-white p-6 animate-pulse"
+        className="rounded-lg border border-slate-200 bg-white p-6 shadow-card animate-pulse"
         data-testid="chart-loading-skeleton"
       >
         <div className="space-y-4">
@@ -170,7 +170,7 @@ export default function ChartCard({
   };
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-6">
+    <div className="rounded-lg border border-slate-200 bg-white p-6 shadow-card hover:shadow-card-hover hover:-translate-y-0.5 transition-all">
       <h3 className="text-lg font-semibold text-slate-900 mb-4">{title}</h3>
       {renderChart()}
     </div>

@@ -76,10 +76,10 @@ export default function FilterBar({
   };
 
   return (
-    <div className="flex flex-wrap gap-4 p-4 bg-slate-50 rounded-lg border border-slate-200">
+    <div className="flex flex-wrap gap-4 p-4 bg-white rounded-xl border border-slate-200 shadow-card">
       {filters.map((filter) => (
         <div key={filter.key}>
-          <label className="text-sm font-medium text-slate-700 mb-1 block">
+          <label className="text-sm font-medium text-slate-600 mb-1 block">
             {filter.label}
           </label>
 
@@ -88,7 +88,7 @@ export default function FilterBar({
               value={values[filter.key] || ''}
               onChange={(e) => handleChange(filter.key, e.target.value)}
               disabled={loading}
-              className="px-3 py-2 border border-slate-300 rounded text-sm disabled:opacity-50"
+              className="px-3 py-2 border border-slate-200 bg-slate-50 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-400 disabled:opacity-50"
             >
               <option value="">{filter.placeholder || 'Select...'}</option>
               {filter.options?.map((option) => (
@@ -106,7 +106,7 @@ export default function FilterBar({
               onChange={(e) => handleChange(filter.key, e.target.value)}
               placeholder={filter.placeholder || 'Search...'}
               disabled={loading}
-              className="px-3 py-2 border border-slate-300 rounded text-sm disabled:opacity-50"
+              className="px-3 py-2 border border-slate-200 bg-slate-50 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-400 disabled:opacity-50"
             />
           )}
 
@@ -117,14 +117,14 @@ export default function FilterBar({
                 value={values[`${filter.key}_start`] || ''}
                 onChange={(e) => handleChange(`${filter.key}_start`, e.target.value)}
                 disabled={loading}
-                className="px-3 py-2 border border-slate-300 rounded text-sm disabled:opacity-50"
+                className="px-3 py-2 border border-slate-200 bg-slate-50 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-400 disabled:opacity-50"
               />
               <input
                 type="date"
                 value={values[`${filter.key}_end`] || ''}
                 onChange={(e) => handleChange(`${filter.key}_end`, e.target.value)}
                 disabled={loading}
-                className="px-3 py-2 border border-slate-300 rounded text-sm disabled:opacity-50"
+                className="px-3 py-2 border border-slate-200 bg-slate-50 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-400 disabled:opacity-50"
               />
             </div>
           )}
@@ -160,14 +160,14 @@ export default function FilterBar({
         <button
           onClick={handleReset}
           disabled={loading}
-          className="px-4 py-2 text-sm font-medium rounded border border-slate-300 text-slate-700 disabled:opacity-50"
+          className="px-4 py-2 text-sm font-medium rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors disabled:opacity-50"
         >
           Reset
         </button>
         <button
           onClick={handleApply}
           disabled={loading}
-          className="px-4 py-2 text-sm font-medium rounded bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50"
+          className="px-4 py-2 text-sm font-medium rounded-lg bg-brand-600 text-white hover:bg-brand-700 shadow-sm transition-colors disabled:opacity-50"
         >
           Apply
         </button>

@@ -16,6 +16,7 @@ from src.models.session_questions import SessionQuestion
 from src.modules.analytics.cache import invalidate_org_analytics
 from src.modules.reports.schemas import (
     FullReportResponse,
+    MarkReviewedResponse,
     ReportListItem,
     ReportListResponse,
     ReportResponse,
@@ -269,6 +270,53 @@ def submit_reviewer_feedback(
         pass  # decision email is best-effort, never blocks the decision itself
 
     return ReviewerFeedbackResponse(reviewer_override=override)
+
+
+def mark_reviewed(
+    db: Session,
+    session_id: uuid.UUID,
+    org_id: uuid.UUID,
+    user_id: uuid.UUID,
+) -> MarkReviewedResponse:
+    """Lightweight 'Mark Reviewed' action — just clears the Awaiting Review flag.
+
+    Deliberately separate from submit_reviewer_feedback: that endpoint requires a
+    hire/no_hire/hold decision and sends the candidate a decision email, which
+    doesn't apply here (DISC-only assessments have no hire/reject decision).
+    If a full reviewer decision already exists, this is a no-op that just
+    reports the existing state back (idempotent, doesn't overwrite it).
+    """
+    session = db.query(AssessmentSession).filter_by(id=session_id, org_id=org_id).first()
+    if not session:
+        raise LookupError("assessment session not found")
+
+    report = db.query(HiringReport).filter_by(session_id=session_id).first()
+    if not report:
+        raise LookupError("hiring report not found")
+
+    if report.reviewer_override is not None:
+        existing = report.reviewer_override
+        reviewed_at = (
+            existing.get("reviewed_at") or existing.get("submitted_at")
+            if isinstance(existing, dict)
+            else None
+        ) or datetime.now(UTC).isoformat()
+        return MarkReviewedResponse(reviewed=True, reviewed_at=reviewed_at)
+
+    reviewed_at = datetime.now(UTC).isoformat()
+    report.reviewer_override = {
+        "reviewed": True,
+        "reviewed_by": str(user_id),
+        "reviewed_at": reviewed_at,
+    }
+    db.commit()
+
+    try:
+        invalidate_org_analytics(get_redis(), org_id)
+    except Exception:
+        pass  # cache invalidation is best-effort
+
+    return MarkReviewedResponse(reviewed=True, reviewed_at=reviewed_at)
 
 
 _CONFIDENCE_BANDS = {

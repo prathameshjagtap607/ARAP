@@ -394,6 +394,7 @@ def list_sessions(
 ) -> list:
     from sqlalchemy import func as _func
 
+    from src.models.hiring_reports import HiringReport
     from src.modules.sessions.schemas import SessionListItem
 
     query = (
@@ -408,9 +409,11 @@ def list_sessions(
             AssessmentSession.invited_at.label("created_at"),
             AssessmentSession.started_at,
             AssessmentSession.completed_at.label("submitted_at"),
+            HiringReport.reviewer_override.isnot(None).label("reviewed"),
         )
         .join(Candidate, AssessmentSession.candidate_id == Candidate.id)
         .join(JobAssessment, AssessmentSession.job_assessment_id == JobAssessment.id)
+        .outerjoin(HiringReport, HiringReport.session_id == AssessmentSession.id)
         .filter(AssessmentSession.org_id == org_id)
     )
     if role == "user" and user_id is not None:

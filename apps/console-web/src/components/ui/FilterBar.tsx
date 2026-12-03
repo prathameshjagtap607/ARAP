@@ -20,15 +20,16 @@ export function FilterBar({
   onChange,
 }: FilterBarProps) {
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-wrap items-center gap-3 bg-white rounded-xl border border-slate-200 p-3 shadow-card">
       <input
         type="search"
         placeholder="Search…"
         value={search}
         onChange={(e) => onSearch(e.target.value)}
-        className="h-8 rounded border border-slate-200 px-3 text-sm
-                   text-slate-700 placeholder:text-slate-400
-                   focus:outline-none focus:ring-1 focus:ring-slate-400
+        className="h-9 rounded-lg border border-slate-200 px-3 text-sm
+                   text-slate-700 placeholder:text-slate-400 bg-slate-50
+                   focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-brand-400
+                   transition-shadow
                    w-48"
       />
       {filters.map((f) => (
@@ -36,9 +37,9 @@ export function FilterBar({
           key={f.key}
           value={values[f.key] ?? ""}
           onChange={(e) => onChange(f.key, e.target.value)}
-          className="h-8 rounded border border-slate-200 px-2 text-sm
-                     text-slate-700 focus:outline-none focus:ring-1
-                     focus:ring-slate-400"
+          className="h-9 rounded-lg border border-slate-200 px-2 text-sm bg-slate-50
+                     text-slate-700 focus:outline-none focus:ring-2
+                     focus:ring-brand-400 focus:border-brand-400 transition-shadow"
         >
           <option value="">{f.label}</option>
           {f.options.map((o) => (

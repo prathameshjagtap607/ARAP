@@ -9,6 +9,7 @@ from src.modules.auth.dependencies import TokenClaims, require_user
 from src.modules.reports import service
 from src.modules.reports.schemas import (
     FullReportResponse,
+    MarkReviewedResponse,
     ReportListResponse,
     ReportResponse,
     ReviewerFeedbackRequest,
@@ -122,6 +123,18 @@ def create_share_link(
         )
     except PermissionError as e:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(e))
+    except LookupError as e:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e))
+
+
+@router.patch("/{session_id}/mark-reviewed", response_model=MarkReviewedResponse)
+def mark_reviewed(
+    session_id: uuid.UUID,
+    claims: TokenClaims = Depends(require_user),
+    db: Session = Depends(get_db),
+):
+    try:
+        return service.mark_reviewed(db, session_id, claims.org_id, uuid.UUID(claims.sub))
     except LookupError as e:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e))
 

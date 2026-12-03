@@ -3,15 +3,30 @@
 @tailwind utilities;
 
 :root {
-  --background: #f8fafc;
+  --background: #f1f5f9;
   --foreground: #0f172a;
   --sidebar-bg: #1e293b;
   --sidebar-text: #cbd5e1;
 }
 
 body {
-  background: var(--background);
+  background: linear-gradient(180deg, #eef2ff 0%, #f1f5f9 320px);
   color: var(--foreground);
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
   font-size: 0.8rem;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 9999px;
 }

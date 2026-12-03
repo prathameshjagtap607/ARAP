@@ -15,6 +15,7 @@ export interface SummaryCardProps {
   value: string | number;
   badge?: { label: string; color: "amber" | "green" | "red" | "blue" };
   icon?: React.ReactNode;
+  accent?: "indigo" | "sky" | "violet" | "emerald" | "amber";
   trend?: { value: number; direction: "up" | "down" | "flat" };
   onClick?: () => void;
   loading?: boolean;
