@@ -76,7 +76,7 @@ export default function FilterBar({
   };
 
   return (
-    <div className="flex flex-wrap gap-4 p-4 bg-white rounded-xl border border-slate-200 shadow-card">
+    <div className="flex flex-wrap items-end gap-4 p-6 bg-white rounded-2xl border border-slate-200 shadow-card">
       {filters.map((filter) => (
         <div key={filter.key}>
           <label className="text-sm font-medium text-slate-600 mb-1 block">

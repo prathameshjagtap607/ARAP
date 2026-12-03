@@ -20,36 +20,11 @@ const trendIconMap = {
   flat: "→",
 };
 
-const accentIconColorMap = {
-  indigo: "bg-indigo-100 text-indigo-600",
-  sky: "bg-sky-100 text-sky-600",
-  violet: "bg-violet-100 text-violet-600",
-  emerald: "bg-emerald-100 text-emerald-600",
-  amber: "bg-amber-100 text-amber-600",
-};
-
-const accentBarColorMap = {
-  indigo: "bg-indigo-500",
-  sky: "bg-sky-500",
-  violet: "bg-violet-500",
-  emerald: "bg-emerald-500",
-  amber: "bg-amber-500",
-};
-
-const accentCardBgMap = {
-  indigo: "bg-gradient-to-br from-indigo-50/80 to-white",
-  sky: "bg-gradient-to-br from-sky-50/80 to-white",
-  violet: "bg-gradient-to-br from-violet-50/80 to-white",
-  emerald: "bg-gradient-to-br from-emerald-50/80 to-white",
-  amber: "bg-gradient-to-br from-amber-50/80 to-white",
-};
-
 export default function SummaryCard({
   title,
   value,
   badge,
   icon,
-  accent = "indigo",
   trend,
   onClick,
   loading,
@@ -60,10 +35,10 @@ export default function SummaryCard({
         onClick,
         type: "button" as const,
         className:
-          `relative overflow-hidden w-full text-left rounded-2xl border border-slate-200/70 ${accentCardBgMap[accent]} p-5 shadow-card hover:shadow-card-hover hover:border-brand-300 hover:-translate-y-1 cursor-pointer transition-all`,
+          "relative overflow-hidden w-full text-left rounded-xl border border-slate-200 bg-white p-6 shadow-card hover:shadow-card-hover hover:border-brand-300 cursor-pointer transition-all",
       }
     : {
-        className: `relative overflow-hidden rounded-2xl border border-slate-200/70 ${accentCardBgMap[accent]} p-5 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all`,
+        className: "relative overflow-hidden rounded-xl border border-slate-200 bg-white p-6 shadow-card hover:shadow-card-hover transition-all",
       };
 
   if (loading) {
@@ -83,7 +58,6 @@ export default function SummaryCard({
 
   return (
     <Container {...containerProps}>
-      <span className={`absolute inset-x-0 top-0 h-1 ${accentBarColorMap[accent]}`} />
       <div className="relative">
         {badge && (
           <div
@@ -95,9 +69,7 @@ export default function SummaryCard({
 
         <div className="flex items-center gap-3">
           {icon && (
-            <span
-              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-lg shadow-sm ${accentIconColorMap[accent]}`}
-            >
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
               {icon}
             </span>
           )}

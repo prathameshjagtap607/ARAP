@@ -61,22 +61,32 @@ export default function ChartCard({
       case "bar":
         return (
           <ResponsiveContainer width="100%" height={height} data-testid="bar-chart">
-            <BarChart data={data}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey={xKey} />
-              <YAxis />
-              <Tooltip />
-              <Legend />
+            <BarChart data={data} barCategoryGap="30%">
+              <CartesianGrid vertical={false} stroke="#e2e8f0" strokeDasharray="3 6" />
+              <XAxis
+                dataKey={xKey}
+                axisLine={false}
+                tickLine={false}
+                tick={{ fill: "#64748b", fontSize: 12 }}
+              />
+              <YAxis axisLine={false} tickLine={false} tick={{ fill: "#64748b", fontSize: 12 }} allowDecimals={false} />
+              <Tooltip
+                cursor={{ fill: "#6366f1", fillOpacity: 0.06 }}
+                contentStyle={{ borderRadius: 12, border: "1px solid #e2e8f0", boxShadow: "0 4px 10px -2px rgba(15,23,42,0.1)" }}
+              />
+              <Legend wrapperStyle={{ fontSize: 12 }} />
               {series && series.length > 0 ? (
                 series.map((s, index) => (
                   <Bar
                     key={s.key}
                     dataKey={s.key}
                     fill={s.fill || COLORS[index % COLORS.length]}
+                    radius={[6, 6, 0, 0]}
+                    maxBarSize={48}
                   />
                 ))
               ) : yKey ? (
-                <Bar dataKey={yKey} fill={COLORS[0]} />
+                <Bar dataKey={yKey} fill={COLORS[0]} radius={[6, 6, 0, 0]} maxBarSize={48} />
               ) : null}
             </BarChart>
           </ResponsiveContainer>
@@ -86,11 +96,11 @@ export default function ChartCard({
         return (
           <ResponsiveContainer width="100%" height={height} data-testid="line-chart">
             <LineChart data={data}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey={xKey} />
-              <YAxis />
-              <Tooltip />
-              <Legend />
+              <CartesianGrid vertical={false} stroke="#e2e8f0" strokeDasharray="3 6" />
+              <XAxis dataKey={xKey} axisLine={false} tickLine={false} tick={{ fill: "#64748b", fontSize: 12 }} />
+              <YAxis axisLine={false} tickLine={false} tick={{ fill: "#64748b", fontSize: 12 }} allowDecimals={false} />
+              <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid #e2e8f0", boxShadow: "0 4px 10px -2px rgba(15,23,42,0.1)" }} />
+              <Legend wrapperStyle={{ fontSize: 12 }} />
               {series && series.length > 0 ? (
                 series.map((s, index) => (
                   <Line
@@ -98,10 +108,13 @@ export default function ChartCard({
                     type="monotone"
                     dataKey={s.key}
                     stroke={s.fill || COLORS[index % COLORS.length]}
+                    strokeWidth={2.5}
+                    dot={{ r: 3 }}
+                    activeDot={{ r: 5 }}
                   />
                 ))
               ) : yKey ? (
-                <Line type="monotone" dataKey={yKey} stroke={COLORS[0]} />
+                <Line type="monotone" dataKey={yKey} stroke={COLORS[0]} strokeWidth={2.5} dot={{ r: 3 }} activeDot={{ r: 5 }} />
               ) : null}
             </LineChart>
           </ResponsiveContainer>
@@ -116,17 +129,22 @@ export default function ChartCard({
                 nameKey={xKey}
                 cx="50%"
                 cy="50%"
+                innerRadius="55%"
+                outerRadius="80%"
+                paddingAngle={2}
                 label
               >
                 {data.map((entry, index) => (
                   <Cell
                     key={`cell-${index}`}
                     fill={COLORS[index % COLORS.length]}
+                    stroke="#fff"
+                    strokeWidth={2}
                   />
                 ))}
               </Pie>
-              <Tooltip />
-              <Legend />
+              <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid #e2e8f0", boxShadow: "0 4px 10px -2px rgba(15,23,42,0.1)" }} />
+              <Legend wrapperStyle={{ fontSize: 12 }} />
             </PieChart>
           </ResponsiveContainer>
         );
@@ -135,17 +153,17 @@ export default function ChartCard({
         return (
           <ResponsiveContainer width="100%" height={height} data-testid="composed-chart">
             <ComposedChart data={data}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey={xKey} />
-              <YAxis />
-              <Tooltip />
-              <Legend />
+              <CartesianGrid vertical={false} stroke="#e2e8f0" strokeDasharray="3 6" />
+              <XAxis dataKey={xKey} axisLine={false} tickLine={false} tick={{ fill: "#64748b", fontSize: 12 }} />
+              <YAxis axisLine={false} tickLine={false} tick={{ fill: "#64748b", fontSize: 12 }} allowDecimals={false} />
+              <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid #e2e8f0", boxShadow: "0 4px 10px -2px rgba(15,23,42,0.1)" }} />
+              <Legend wrapperStyle={{ fontSize: 12 }} />
               {series && series.length > 0 ? (
                 series.map((s, index) => {
                   const colorToUse = s.fill || COLORS[index % COLORS.length];
                   if (index === 0) {
                     return (
-                      <Bar key={s.key} dataKey={s.key} fill={colorToUse} />
+                      <Bar key={s.key} dataKey={s.key} fill={colorToUse} radius={[6, 6, 0, 0]} maxBarSize={48} />
                     );
                   }
                   return (
@@ -154,11 +172,13 @@ export default function ChartCard({
                       type="monotone"
                       dataKey={s.key}
                       stroke={colorToUse}
+                      strokeWidth={2.5}
+                      dot={{ r: 3 }}
                     />
                   );
                 })
               ) : yKey ? (
-                <Bar dataKey={yKey} fill={COLORS[0]} />
+                <Bar dataKey={yKey} fill={COLORS[0]} radius={[6, 6, 0, 0]} maxBarSize={48} />
               ) : null}
             </ComposedChart>
           </ResponsiveContainer>

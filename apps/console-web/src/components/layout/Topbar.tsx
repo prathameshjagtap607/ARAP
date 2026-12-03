@@ -27,18 +27,18 @@ export function Topbar() {
   }
 
   return (
-    <header className="h-14 flex items-center justify-between px-6
-                       bg-white border-b border-slate-200 shrink-0 shadow-sm">
-      <span className="text-sm font-semibold text-slate-800">{title}</span>
+    <header className="h-16 flex items-center justify-between px-7
+                       bg-white/90 backdrop-blur-sm border-b border-slate-200 shrink-0 shadow-sm">
+      <span className="text-base font-bold text-slate-800 tracking-tight">{title}</span>
       <div className="flex items-center gap-3">
         {user && (
-          <span className="text-xs font-medium text-brand-700 bg-brand-50 px-2.5 py-1 rounded-full capitalize">
+          <span className="text-xs font-semibold text-brand-700 bg-brand-50 px-3 py-1.5 rounded-full capitalize">
             {user.role}
           </span>
         )}
         <button
           onClick={handleLogout}
-          className="text-xs font-medium text-slate-500 hover:text-slate-800
+          className="text-xs font-semibold text-slate-500 hover:text-white hover:bg-slate-800 px-3 py-1.5 rounded-lg
                      transition-colors"
         >
           Log out

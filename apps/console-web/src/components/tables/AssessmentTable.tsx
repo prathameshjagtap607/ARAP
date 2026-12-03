@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import type { AssessmentResponse } from '@/lib/types/assessment';
+import { AssessmentsIcon } from '@/components/icons/Icon';
 
 interface AssessmentTableProps {
   assessments: AssessmentResponse[];
@@ -37,7 +38,7 @@ export default function AssessmentTable({
   if (assessments.length === 0) {
     return (
       <div className="text-center py-12 rounded-xl border border-slate-200 bg-white shadow-card">
-        <div className="text-4xl mb-3 opacity-30">📋</div>
+        <AssessmentsIcon className="h-10 w-10 mx-auto mb-3 text-slate-300" />
         <p className="text-slate-500 mb-4">No assessments yet</p>
         <Link
           href="/assessments/create"
@@ -50,9 +51,9 @@ export default function AssessmentTable({
   }
 
   return (
-    <div className="overflow-x-auto border border-slate-200 rounded-2xl bg-white shadow-card hover:shadow-card-hover transition-shadow">
+    <div className="overflow-x-auto border border-slate-200 rounded-xl bg-white shadow-card">
       <table className="w-full">
-        <thead className="bg-gradient-to-r from-brand-50/60 to-white border-b border-slate-200">
+        <thead className="bg-slate-50 border-b border-slate-200">
           <tr>
             <th className="px-6 py-3 text-left text-sm font-semibold text-slate-900">
               Job Title
@@ -75,7 +76,7 @@ export default function AssessmentTable({
           {assessments.map((assessment) => (
             <tr
               key={assessment.id}
-              className="border-b border-slate-100 odd:bg-white even:bg-slate-50/50 hover:bg-brand-50/40 transition-colors"
+              className="border-b border-slate-100 hover:bg-slate-50 transition-colors"
             >
               <td className="px-6 py-4 text-sm text-slate-900 font-medium">
                 {assessment.title}
@@ -92,14 +93,14 @@ export default function AssessmentTable({
               <td className="px-6 py-4 text-right space-x-2">
                 <Link
                   href={`/assessments/${assessment.id}/invite`}
-                  className="inline text-sm font-medium text-green-600 hover:text-green-800"
+                  className="inline-block text-xs font-semibold text-emerald-700 hover:text-white bg-emerald-50 hover:bg-emerald-600 border border-emerald-200 rounded-lg px-3 py-1.5 transition-colors"
                 >
                   Invite
                 </Link>
                 <button
                   onClick={() => handleDelete(assessment.id)}
                   disabled={deleting === assessment.id}
-                  className="inline text-sm font-medium text-red-600 hover:text-red-800 disabled:opacity-50"
+                  className="inline-block text-xs font-semibold text-red-700 hover:text-white bg-red-50 hover:bg-red-600 border border-red-200 rounded-lg px-3 py-1.5 transition-colors disabled:opacity-50"
                 >
                   {deleting === assessment.id ? 'Deleting...' : 'Delete'}
                 </button>

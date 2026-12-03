@@ -5,6 +5,7 @@ import { useAuth } from '@/context/AuthContext';
 import FilterBar from '@/components/dashboard/FilterBar';
 import ChartCard from '@/components/dashboard/ChartCard';
 import { fetchReportsList, downloadReportPdf, fetchUsersList } from '@/lib/api/dashboards';
+import { InboxIcon } from '@/components/icons/Icon';
 import type { Filter } from '@/lib/types/dashboard';
 import type { ReportsDashboardData } from '@/lib/types/dashboard';
 
@@ -241,9 +242,12 @@ export default function ReportsDashboardPage() {
   }));
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {/* Page Title */}
-      <h1 className="text-2xl font-bold text-slate-900">Reports Dashboard</h1>
+      <div>
+        <p className="text-xs font-semibold tracking-widest text-slate-400 uppercase mb-1">Insights</p>
+        <h1 className="text-2xl font-bold text-slate-900">Reports Dashboard</h1>
+      </div>
 
       {/* Filter Bar */}
       <FilterBar
@@ -276,12 +280,12 @@ export default function ReportsDashboardPage() {
       </div>
 
       {/* Reports Table */}
-      <div className="rounded-lg border border-slate-200 bg-white overflow-hidden">
+      <div className="rounded-xl border border-slate-200 bg-white shadow-card overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-200 flex justify-between items-center">
-          <h2 className="text-lg font-semibold text-slate-900">Reports</h2>
-          <p className="text-sm text-slate-600">
+          <h2 className="text-base font-semibold text-slate-900">Reports</h2>
+          <span className="text-xs font-medium text-slate-400">
             Total: {data.totalCount}
-          </p>
+          </span>
         </div>
 
         {loading && data.reports.length === 0 ? (
@@ -296,6 +300,7 @@ export default function ReportsDashboardPage() {
           </div>
         ) : data.reports.length === 0 ? (
           <div className="px-6 py-12 text-center text-slate-500">
+            <InboxIcon className="h-10 w-10 mx-auto mb-3 text-slate-300" />
             <p>No reports found</p>
           </div>
         ) : (
@@ -328,7 +333,7 @@ export default function ReportsDashboardPage() {
                   {data.reports.map((report) => (
                     <tr
                       key={report.id}
-                      className="border-b border-slate-200 hover:bg-slate-50 transition-colors"
+                      className="border-b border-slate-100 hover:bg-slate-50 transition-colors"
                     >
                       <td className="px-6 py-4 text-slate-900 font-medium">
                         {report.candidateName}
@@ -339,14 +344,14 @@ export default function ReportsDashboardPage() {
                       <td className="px-6 py-4">
                         {report.discPrimary ? (
                           <span
-                            className={`inline-block px-3 py-1 rounded-full text-xs font-semibold ${
+                            className={`inline-block px-2.5 py-1 rounded-md text-xs font-medium ${
                               discBadgeMap[report.discPrimary]?.color === 'green'
-                                ? 'bg-green-100 text-green-900'
+                                ? 'bg-emerald-50 text-emerald-700'
                                 : discBadgeMap[report.discPrimary]?.color === 'blue'
-                                ? 'bg-blue-100 text-blue-900'
+                                ? 'bg-blue-50 text-blue-700'
                                 : discBadgeMap[report.discPrimary]?.color === 'amber'
-                                ? 'bg-amber-100 text-amber-900'
-                                : 'bg-red-100 text-red-900'
+                                ? 'bg-amber-50 text-amber-700'
+                                : 'bg-red-50 text-red-700'
                             }`}
                           >
                             {report.discPrimary} — {discLabels[report.discPrimary]}
@@ -365,7 +370,7 @@ export default function ReportsDashboardPage() {
                         <button
                           onClick={() => handleDownload(report.sessionId)}
                           disabled={downloadingId === report.sessionId}
-                          className="text-xs text-slate-600 hover:text-slate-900 border border-slate-200 rounded px-2 py-1 hover:border-slate-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                          className="text-xs font-medium text-brand-700 hover:text-white bg-brand-50 hover:bg-brand-600 border border-brand-200 rounded-lg px-3 py-1.5 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                           {downloadingId === report.sessionId ? 'Downloading…' : 'Download'}
                         </button>
@@ -385,14 +390,14 @@ export default function ReportsDashboardPage() {
                 <button
                   onClick={() => setCurrentPage((prev) => Math.max(0, prev - 1))}
                   disabled={!canPrevious || loading}
-                  className="px-4 py-2 text-sm font-medium rounded border border-slate-300 text-slate-700 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-4 py-2 text-sm font-medium rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   Previous
                 </button>
                 <button
                   onClick={() => setCurrentPage((prev) => prev + 1)}
                   disabled={!canNext || loading}
-                  className="px-4 py-2 text-sm font-medium rounded border border-slate-300 text-slate-700 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-4 py-2 text-sm font-medium rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   Next
                 </button>

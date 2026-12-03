@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import SummaryCard from '@/components/dashboard/SummaryCard';
 import FilterBar from '@/components/dashboard/FilterBar';
+import { AssessmentsIcon, MailIcon, UsersIcon, CheckCircleIcon, SearchIcon, InboxIcon } from '@/components/icons/Icon';
 import { fetchHRDashboardCounts, fetchRecentSessions, fetchUsersList } from '@/lib/api/dashboards';
 import type { Filter } from '@/lib/types/dashboard';
 import type { DashboardSession } from '@/lib/types/dashboard';
@@ -13,13 +14,6 @@ const statusBadgeMap: Record<string, { color: 'amber' | 'green' | 'red' | 'blue'
   in_progress: { color: 'blue' },
   completed: { color: 'green' },
   expired: { color: 'red' },
-};
-
-const statusIconMap: Record<string, string> = {
-  invited: '✉️',
-  in_progress: '⏳',
-  completed: '✓',
-  expired: '✕',
 };
 
 export default function HRDashboardPage() {
@@ -180,11 +174,8 @@ export default function HRDashboardPage() {
     <div className="space-y-8">
       {/* Page Title */}
       <div>
-        <p className="text-xs font-bold tracking-widest text-brand-600 uppercase mb-1">Overview</p>
-        <h1 className="text-3xl font-bold text-slate-900 flex items-center gap-2">
-          <span>📊</span> HR Dashboard
-        </h1>
-        <div className="h-1 w-16 mt-3 rounded-full bg-gradient-to-r from-brand-500 to-sky-400" />
+        <p className="text-xs font-semibold tracking-widest text-slate-400 uppercase mb-1">Overview</p>
+        <h1 className="text-2xl font-bold text-slate-900">HR Dashboard</h1>
       </div>
 
       {/* Summary Cards Grid */}
@@ -192,36 +183,31 @@ export default function HRDashboardPage() {
         <SummaryCard
           title="Active Assessments"
           value={counts.activeAssessments}
-          icon="📋"
-          accent="indigo"
+          icon={<AssessmentsIcon className="h-5 w-5" />}
           loading={countsLoading}
         />
         <SummaryCard
           title="Candidates Invited"
           value={counts.candidatesInvited}
-          icon="✉️"
-          accent="sky"
+          icon={<MailIcon className="h-5 w-5" />}
           loading={countsLoading}
         />
         <SummaryCard
           title="Candidates In Progress"
           value={counts.candidatesInProgress}
-          icon="👥"
-          accent="violet"
+          icon={<UsersIcon className="h-5 w-5" />}
           loading={countsLoading}
         />
         <SummaryCard
           title="Candidates Completed"
           value={counts.candidatesCompleted}
-          icon="✅"
-          accent="emerald"
+          icon={<CheckCircleIcon className="h-5 w-5" />}
           loading={countsLoading}
         />
         <SummaryCard
           title="Awaiting Review"
           value={counts.awaitingReview}
-          icon="🔍"
-          accent="amber"
+          icon={<SearchIcon className="h-5 w-5" />}
           loading={countsLoading}
         />
       </div>
@@ -235,10 +221,10 @@ export default function HRDashboardPage() {
       />
 
       {/* Recent Sessions Table */}
-      <div className="rounded-2xl border border-slate-200 bg-white shadow-card hover:shadow-card-hover transition-shadow overflow-hidden">
-        <div className="px-6 py-5 border-b border-slate-200 bg-gradient-to-r from-brand-50/60 to-white flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-slate-900">Recent Sessions</h2>
-          <span className="text-xs font-semibold text-brand-700 bg-brand-100 px-2.5 py-1 rounded-full">
+      <div className="rounded-xl border border-slate-200 bg-white shadow-card overflow-hidden">
+        <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+          <h2 className="text-base font-semibold text-slate-900">Recent Sessions</h2>
+          <span className="text-xs font-medium text-slate-400">
             {sessions.length} session{sessions.length === 1 ? "" : "s"}
           </span>
         </div>
@@ -255,7 +241,7 @@ export default function HRDashboardPage() {
           </div>
         ) : sessions.length === 0 ? (
           <div className="px-6 py-12 text-center text-slate-500">
-            <div className="text-4xl mb-3 opacity-30">📭</div>
+            <InboxIcon className="h-10 w-10 mx-auto mb-3 text-slate-300" />
             <p>No sessions found</p>
           </div>
         ) : (
@@ -284,7 +270,7 @@ export default function HRDashboardPage() {
                 {sessions.map((session, index) => (
                   <tr
                     key={session.id}
-                    className="border-b border-slate-100 odd:bg-white even:bg-slate-50/50 hover:bg-brand-50/40 cursor-pointer transition-colors"
+                    className="border-b border-slate-100 hover:bg-slate-50 cursor-pointer transition-colors"
                   >
                     <td className="px-6 py-4 text-slate-400 font-medium">
                       {index + 1}
@@ -302,17 +288,17 @@ export default function HRDashboardPage() {
                     </td>
                     <td className="px-6 py-4">
                       <span
-                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold ${
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium ${
                           statusBadgeMap[session.status]?.color === 'amber'
-                            ? 'bg-amber-100 text-amber-900'
+                            ? 'bg-amber-50 text-amber-700'
                             : statusBadgeMap[session.status]?.color === 'green'
-                            ? 'bg-green-100 text-green-900'
+                            ? 'bg-emerald-50 text-emerald-700'
                             : statusBadgeMap[session.status]?.color === 'red'
-                            ? 'bg-red-100 text-red-900'
-                            : 'bg-blue-100 text-blue-900'
+                            ? 'bg-red-50 text-red-700'
+                            : 'bg-blue-50 text-blue-700'
                         }`}
                       >
-                        <span>{statusIconMap[session.status] || '•'}</span>
+                        <span className="h-1.5 w-1.5 rounded-full bg-current" />
                         {session.status.replace('_', ' ')}
                       </span>
                     </td>

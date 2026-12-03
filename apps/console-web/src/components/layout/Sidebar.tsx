@@ -4,21 +4,29 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import type { Role } from "@arap/shared-types";
+import {
+  DashboardIcon,
+  AssessmentsIcon,
+  CandidatesIcon,
+  ReportsIcon,
+  AdminIcon,
+  PlatformAdminIcon,
+} from "@/components/icons/Icon";
 
 interface NavItem {
   label: string;
   href: string;
   roles: Role[];
-  icon: string;
+  Icon: (props: { className?: string }) => JSX.Element;
 }
 
 const navItems: NavItem[] = [
-  { label: "Dashboard", href: "/", roles: ["admin", "user", "super_admin"], icon: "🏠" },
-  { label: "Job Assessments", href: "/assessments", roles: ["admin", "user", "super_admin"], icon: "📋" },
-  { label: "Candidates", href: "/candidates", roles: ["admin", "user", "super_admin"], icon: "👥" },
-  { label: "Reports", href: "/reports", roles: ["admin", "user", "super_admin"], icon: "📈" },
-  { label: "Admin", href: "/admin", roles: ["admin"], icon: "⚙️" },
-  { label: "Platform Admin", href: "/platform-admin", roles: ["super_admin"], icon: "🛠️" },
+  { label: "Dashboard", href: "/", roles: ["admin", "user", "super_admin"], Icon: DashboardIcon },
+  { label: "Job Assessments", href: "/assessments", roles: ["admin", "user", "super_admin"], Icon: AssessmentsIcon },
+  { label: "Candidates", href: "/candidates", roles: ["admin", "user", "super_admin"], Icon: CandidatesIcon },
+  { label: "Reports", href: "/reports", roles: ["admin", "user", "super_admin"], Icon: ReportsIcon },
+  { label: "Admin", href: "/admin", roles: ["admin"], Icon: AdminIcon },
+  { label: "Platform Admin", href: "/platform-admin", roles: ["super_admin"], Icon: PlatformAdminIcon },
 ];
 
 export function Sidebar() {
@@ -29,7 +37,7 @@ export function Sidebar() {
   const visible = navItems.filter((item) => item.roles.includes(role));
 
   return (
-    <aside className="sticky top-0 flex flex-col w-56 h-screen bg-gradient-to-b from-slate-900 to-slate-800
+    <aside className="sticky top-0 flex flex-col w-56 h-screen bg-slate-900
                       text-slate-300 shrink-0">
       <div className="px-4 py-5 border-b border-slate-700/60 flex items-center gap-2">
         <span className="h-7 w-7 rounded-lg bg-brand-500 flex items-center justify-center text-white text-xs font-bold">
@@ -41,10 +49,14 @@ export function Sidebar() {
       </div>
       <nav className="flex-1 px-2 py-4 space-y-1">
         {visible.map((item) => {
-          const active =
-            item.href === "/"
-              ? pathname === "/" || pathname.startsWith("/dashboard")
-              : pathname.startsWith(item.href);
+          let active: boolean;
+          if (item.href === "/") {
+            active = pathname === "/" || pathname.startsWith("/dashboard/hr");
+          } else if (item.href === "/reports") {
+            active = pathname.startsWith("/reports") || pathname.startsWith("/dashboard/reports");
+          } else {
+            active = pathname.startsWith(item.href);
+          }
           return (
             <Link
               key={item.href}
@@ -59,7 +71,7 @@ export function Sidebar() {
               {active && (
                 <span className="absolute left-0 top-1/2 -translate-y-1/2 -ml-2 h-5 w-1 rounded-full bg-white/80" />
               )}
-              <span className="mr-2">{item.icon}</span>
+              <item.Icon className="mr-2.5 h-[18px] w-[18px] shrink-0" />
               {item.label}
             </Link>
           );
