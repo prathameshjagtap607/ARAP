@@ -31,7 +31,7 @@ export default function QuestionPage() {
   const submitCalledRef = useRef(false);
 
   useEffect(() => {
-    document.title = "Assessment In Progress | ARAP";
+    document.title = "Assessment In Progress | DISC";
   }, []);
 
   const rehydrate = useCallback(async () => {

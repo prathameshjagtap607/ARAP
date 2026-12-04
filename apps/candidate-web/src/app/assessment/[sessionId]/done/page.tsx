@@ -7,7 +7,7 @@ export default function SubmittedPage() {
   const jobTitle = state.session?.job_title ?? "Your Assessment";
 
   useEffect(() => {
-    document.title = "Submitted | ARAP";
+    document.title = "Submitted | DISC";
   }, []);
 
   return (

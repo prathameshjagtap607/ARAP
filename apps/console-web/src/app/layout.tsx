@@ -3,7 +3,7 @@ import { AuthProvider } from "@/context/AuthContext";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ARAP Console",
+  title: "DISC Console",
   description: "AI Recruitment Assessment Platform — HR/Admin Console",
 };
 

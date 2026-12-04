@@ -29,7 +29,7 @@ export default function Home() {
 
           <div className="space-y-2">
             <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
-              ARAP Candidate Portal
+              DISC Candidate Portal
             </h1>
             <p className="text-slate-500 text-base">
               Check your email for your assessment invitation.

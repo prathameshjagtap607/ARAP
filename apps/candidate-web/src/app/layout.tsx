@@ -3,7 +3,7 @@ import { SessionProviderWrapper } from "@/context/SessionContext";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ARAP — Candidate Assessment",
+  title: "DISC — Candidate Assessment",
   description: "AI Recruitment Assessment Platform — Candidate Portal",
 };
 

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import type { Role } from "@arap/shared-types";
@@ -39,12 +40,10 @@ export function Sidebar() {
   return (
     <aside className="sticky top-0 flex flex-col w-56 h-screen bg-slate-900
                       text-slate-300 shrink-0">
-      <div className="px-4 py-5 border-b border-slate-700/60 flex items-center gap-2">
-        <span className="h-7 w-7 rounded-lg bg-brand-500 flex items-center justify-center text-white text-xs font-bold">
-          A
-        </span>
-        <span className="text-white font-semibold text-sm tracking-wide">
-          ARAP Console
+      <div className="px-4 py-5 border-b border-slate-700/60 flex flex-col items-center gap-2">
+        <Image src="/logo.png" alt="Fidelitus HR Labs" width={1130} height={425} className="h-10 w-auto object-contain" />
+        <span className="text-white font-bold text-lg tracking-wide">
+          DISC Console
         </span>
       </div>
       <nav className="flex-1 px-2 py-4 space-y-1">

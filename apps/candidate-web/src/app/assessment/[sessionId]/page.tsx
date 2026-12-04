@@ -14,7 +14,7 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    document.title = "Access Your Assessment | ARAP";
+    document.title = "Access Your Assessment | DISC";
   }, []);
 
   const token = searchParams.get("token") ?? "";

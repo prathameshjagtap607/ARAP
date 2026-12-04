@@ -16,7 +16,7 @@ export default function ConsentPage() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    document.title = "Assessment Terms | ARAP";
+    document.title = "Assessment Terms | DISC";
   }, []);
 
   useEffect(() => {
