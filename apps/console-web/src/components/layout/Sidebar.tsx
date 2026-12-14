@@ -61,16 +61,16 @@ export function Sidebar() {
               key={item.href}
               href={item.href}
               className={`relative flex items-center px-3 py-2 rounded-lg text-sm font-medium
-                         transition-colors ${
+                         transition-all duration-200 ${
                            active
                              ? "bg-brand-600 text-white shadow-sm"
-                             : "text-slate-300 hover:bg-slate-700/70 hover:text-white"
+                             : "text-slate-300 hover:bg-slate-700/70 hover:text-white hover:translate-x-0.5"
                          }`}
             >
               {active && (
                 <span className="absolute left-0 top-1/2 -translate-y-1/2 -ml-2 h-5 w-1 rounded-full bg-white/80" />
               )}
-              <item.Icon className="mr-2.5 h-[18px] w-[18px] shrink-0" />
+              <item.Icon className={`mr-2.5 h-[18px] w-[18px] shrink-0 ${active ? "text-brand-200" : ""}`} />
               {item.label}
             </Link>
           );
