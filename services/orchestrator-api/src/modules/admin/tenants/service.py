@@ -1,5 +1,5 @@
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from sqlalchemy import text
 from sqlalchemy.orm import Session
@@ -81,7 +81,7 @@ def suspend_tenant(db: Session, org_id: uuid.UUID) -> TenantDetail:
     # (blocking login/API for suspended orgs) is deferred to M13.
     db.execute(
         text("UPDATE orgs SET is_active = false, suspended_at = :now WHERE id = :org_id"),
-        {"now": datetime.now(timezone.utc), "org_id": org_id},
+        {"now": datetime.now(UTC), "org_id": org_id},
     )
     db.commit()
     return get_tenant(db, org_id)

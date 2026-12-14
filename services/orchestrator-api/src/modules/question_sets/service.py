@@ -1,7 +1,7 @@
 import logging
 import math
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from sqlalchemy import text
 from sqlalchemy.orm import Session
@@ -297,7 +297,7 @@ def generate_question_set(
     db.add_all(fingerprints)
     db.flush()
 
-    question_set.locked_at = datetime.now(timezone.utc)
+    question_set.locked_at = datetime.now(UTC)
     db.commit()
     db.refresh(question_set)
     for sq in session_questions:

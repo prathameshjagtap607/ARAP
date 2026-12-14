@@ -1,5 +1,5 @@
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
@@ -18,7 +18,7 @@ from src.modules.auth.dependencies import TokenClaims, require_user
 
 router = APIRouter(prefix="/analytics", tags=["analytics"])
 
-_DEFAULT_FROM = datetime(2020, 1, 1, tzinfo=timezone.utc)
+_DEFAULT_FROM = datetime(2020, 1, 1, tzinfo=UTC)
 
 
 @router.get("/score-trends", response_model=ScoreTrendsResponse)
@@ -32,7 +32,7 @@ def score_trends(
     db: Session = Depends(get_db),
 ):
     if to_date is None:
-        to_date = datetime.now(timezone.utc)
+        to_date = datetime.now(UTC)
     redis = get_redis()
     key = make_cache_key(claims.org_id, "score_trends", {
         "dept": dept, "role": role,
@@ -58,7 +58,7 @@ def funnel(
     db: Session = Depends(get_db),
 ):
     if to_date is None:
-        to_date = datetime.now(timezone.utc)
+        to_date = datetime.now(UTC)
     redis = get_redis()
     key = make_cache_key(claims.org_id, "funnel", {
         "dept": dept, "role": role,
@@ -82,7 +82,7 @@ def question_analytics(
     db: Session = Depends(get_db),
 ):
     if to_date is None:
-        to_date = datetime.now(timezone.utc)
+        to_date = datetime.now(UTC)
     redis = get_redis()
     key = make_cache_key(claims.org_id, "questions", {
         "job_assessment_id": str(job_assessment_id) if job_assessment_id else None,
@@ -128,7 +128,7 @@ def skill_trends(
     db: Session = Depends(get_db),
 ):
     if to_date is None:
-        to_date = datetime.now(timezone.utc)
+        to_date = datetime.now(UTC)
     redis = get_redis()
     key = make_cache_key(claims.org_id, "skill_trends", {
         "dept": dept, "role": role,
