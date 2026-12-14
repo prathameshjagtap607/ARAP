@@ -39,13 +39,16 @@ export default function LoginPage() {
         fill
         priority
         aria-hidden="true"
-        className="object-cover -z-10"
+        className="object-cover -z-10 animate-[slowPan_18s_ease-in-out_infinite]"
       />
-      <div className="relative overflow-hidden bg-white rounded-xl border border-slate-200 shadow-xl p-10 w-full max-w-sm space-y-7 animate-[fadeIn_0.4s_ease-out]">
+      <div className="absolute inset-0 bg-slate-900/30 -z-10" aria-hidden="true" />
+      <div className="relative overflow-hidden bg-white/85 backdrop-blur-md rounded-xl border border-white/40 shadow-xl w-full max-w-sm animate-[fadeIn_0.4s_ease-out]">
+        <div className="h-1 w-full bg-gradient-to-r from-brand-400 via-brand-600 to-brand-400" aria-hidden="true" />
+        <div className="p-10 space-y-7">
         <div className="space-y-2 text-center">
           <Image src="/logo.png" alt="Fidelitus HR Labs" width={160} height={48} className="mx-auto h-14 w-auto object-contain" />
           <h1 className="text-lg font-bold text-slate-900">DISC Console</h1>
-          <p className="text-sm text-slate-500">Sign in to continue</p>
+          <p className="text-sm text-slate-500">AI-Powered Hiring Assessments</p>
         </div>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-1.5 animate-[fadeIn_0.4s_ease-out_0.1s_both]">
@@ -88,7 +91,7 @@ export default function LoginPage() {
             </div>
           </div>
           {error && (
-            <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2">
+            <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 animate-[shake_0.4s_ease-in-out]">
               <p className="text-xs font-medium text-red-700">{error}</p>
             </div>
           )}
@@ -106,6 +109,7 @@ export default function LoginPage() {
             {loading ? "Signing in…" : "Sign in"}
           </button>
         </form>
+        </div>
       </div>
     </div>
   );
