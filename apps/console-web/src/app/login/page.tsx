@@ -41,14 +41,14 @@ export default function LoginPage() {
         aria-hidden="true"
         className="object-cover -z-10"
       />
-      <div className="relative overflow-hidden bg-white rounded-xl border border-slate-200 shadow-card p-10 w-full max-w-sm space-y-7 animate-[fadeIn_0.4s_ease-out]">
+      <div className="relative overflow-hidden bg-white rounded-xl border border-slate-200 shadow-xl p-10 w-full max-w-sm space-y-7 animate-[fadeIn_0.4s_ease-out]">
         <div className="space-y-2 text-center">
           <Image src="/logo.png" alt="Fidelitus HR Labs" width={160} height={48} className="mx-auto h-14 w-auto object-contain" />
           <h1 className="text-lg font-bold text-slate-900">DISC Console</h1>
           <p className="text-sm text-slate-500">Sign in to continue</p>
         </div>
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="space-y-1.5">
+          <div className="space-y-1.5 animate-[fadeIn_0.4s_ease-out_0.1s_both]">
             <label className="text-xs font-medium text-slate-600">Email</label>
             <div className="relative group">
               <input
@@ -64,7 +64,7 @@ export default function LoginPage() {
               <MailIcon className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 group-focus-within:text-brand-500 pointer-events-none transition-colors" />
             </div>
           </div>
-          <div className="space-y-1.5">
+          <div className="space-y-1.5 animate-[fadeIn_0.4s_ease-out_0.2s_both]">
             <label className="text-xs font-medium text-slate-600">Password</label>
             <div className="relative group">
               <input
@@ -96,9 +96,9 @@ export default function LoginPage() {
             type="submit"
             disabled={loading}
             className="w-full h-10 rounded-lg bg-brand-600 text-white text-sm font-medium
-                       hover:bg-brand-700 shadow-sm
-                       disabled:opacity-50 transition-colors
-                       flex items-center justify-center gap-2"
+                       hover:bg-brand-700 shadow-sm active:scale-[0.97]
+                       disabled:opacity-50 transition-all
+                       flex items-center justify-center gap-2 animate-[fadeIn_0.4s_ease-out_0.3s_both]"
           >
             {loading && (
               <span className="h-4 w-4 rounded-full border-2 border-white/40 border-t-white animate-spin" />
