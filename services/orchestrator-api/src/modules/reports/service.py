@@ -1,5 +1,5 @@
 import uuid
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 
 from sqlalchemy import Float, func, or_
 from sqlalchemy.orm import Session
@@ -375,9 +375,9 @@ def list_reports(
     if status == "awaiting_review":
         query = query.filter(HiringReport.reviewer_override.is_(None))
     if date_from:
-        query = query.filter(HiringReport.created_at >= date_from)
+        query = query.filter(HiringReport.created_at >= date.fromisoformat(date_from))
     if date_to:
-        query = query.filter(HiringReport.created_at <= date_to)
+        query = query.filter(HiringReport.created_at <= date.fromisoformat(date_to))
 
     total_count = query.count()
     rows = (
