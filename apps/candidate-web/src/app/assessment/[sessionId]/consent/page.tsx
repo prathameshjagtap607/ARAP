@@ -2,6 +2,7 @@
 
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { apiFetch } from "@/lib/api";
 import { useSession } from "@/context/SessionContext";
 import type { SessionData } from "@/lib/types";
@@ -49,11 +50,20 @@ export default function ConsentPage() {
   return (
     <main
       id="main-content"
-      className="flex min-h-screen flex-col items-center justify-center px-6 py-12
-                 bg-gradient-to-br from-slate-50 via-white to-indigo-50"
+      className="relative flex min-h-screen flex-col items-center justify-center px-6 py-12
+                 overflow-hidden"
     >
-      <div className="max-w-md w-full animate-fade-in-up">
-        <div className="rounded-2xl border border-slate-200 bg-white/80 backdrop-blur-sm shadow-lg shadow-slate-200/50 px-8 py-10 space-y-6">
+      <Image
+        src="/candidate-bg.png"
+        alt=""
+        fill
+        priority
+        aria-hidden="true"
+        className="object-cover -z-10 animate-[slow-pan_20s_ease-in-out_infinite]"
+      />
+      <div className="max-w-lg w-full animate-fade-in-up">
+        <div className="relative overflow-hidden rounded-2xl border border-white/40 bg-white/80 backdrop-blur-md shadow-xl shadow-slate-200/50 px-8 py-10 space-y-6">
+          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-indigo-400 via-indigo-600 to-indigo-400" aria-hidden="true" />
           <div className="space-y-3 text-center">
             <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
               {session?.job_title ?? "Assessment"}
@@ -102,7 +112,7 @@ export default function ConsentPage() {
           </div>
 
           {error && (
-            <p role="alert" className="text-sm text-red-600">
+            <p role="alert" className="text-sm text-red-600 animate-[shake_0.4s_ease-in-out]">
               {error}
             </p>
           )}
@@ -111,8 +121,8 @@ export default function ConsentPage() {
             onClick={handleStart}
             disabled={!agreed || !agreedData || loading}
             className="w-full rounded-lg bg-slate-900 px-6 py-3 text-white font-medium
-                       transition-colors hover:bg-slate-800
-                       disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-slate-900"
+                       transition-all hover:bg-slate-800 active:scale-[0.97]
+                       disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100 disabled:hover:bg-slate-900"
           >
             {loading ? "Starting…" : "Start Assessment"}
           </button>

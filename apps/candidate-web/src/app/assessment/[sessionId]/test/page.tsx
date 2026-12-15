@@ -207,8 +207,10 @@ export default function QuestionPage() {
             {/* Visible countdown — hidden from screen readers */}
             <div
               aria-hidden="true"
-              className={`text-sm font-mono font-semibold ${
-                timerWarning ? "text-red-600" : "text-slate-700"
+              className={`text-sm font-mono font-semibold px-3 py-1 rounded-full border transition-colors duration-500 ${
+                timerWarning
+                  ? "text-red-700 bg-red-50 border-red-200"
+                  : "text-slate-700 bg-slate-50 border-slate-200"
               }`}
             >
               {formatTime(secondsLeft)}
@@ -248,7 +250,7 @@ export default function QuestionPage() {
 
       {/* Current question */}
       {current && (
-        <div className="flex-1 space-y-4">
+        <div key={current.id} className="flex-1 space-y-4 animate-fade-in-up">
           <p className="text-slate-900 text-lg font-medium leading-relaxed">
             {current.question.text}
           </p>
@@ -514,7 +516,8 @@ export default function QuestionPage() {
           }
           disabled={state.currentIndex === 0}
           className="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm
-                     disabled:opacity-40 disabled:cursor-not-allowed"
+                     transition-all hover:border-slate-400 active:scale-[0.97]
+                     disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100"
         >
           Previous
         </button>
@@ -524,7 +527,8 @@ export default function QuestionPage() {
             onClick={() =>
               dispatch({ type: "SET_INDEX", index: state.currentIndex + 1 })
             }
-            className="px-4 py-2 rounded-lg bg-slate-900 text-white text-sm"
+            className="px-4 py-2 rounded-lg bg-slate-900 text-white text-sm
+                       transition-all hover:bg-slate-800 active:scale-[0.97]"
           >
             Next
           </button>
@@ -533,7 +537,8 @@ export default function QuestionPage() {
             onClick={handleSubmit}
             disabled={!allAnswered || state.submitting}
             className="px-6 py-2 rounded-lg bg-slate-900 text-white text-sm font-medium
-                       disabled:opacity-40 disabled:cursor-not-allowed"
+                       transition-all hover:bg-slate-800 active:scale-[0.97]
+                       disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100"
           >
             {state.submitting ? "Submitting…" : "Submit Assessment"}
           </button>

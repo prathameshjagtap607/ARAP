@@ -1,5 +1,6 @@
 "use client";
 import { useEffect } from "react";
+import Image from "next/image";
 import { useSession } from "@/context/SessionContext";
 
 export default function SubmittedPage() {
@@ -13,14 +14,24 @@ export default function SubmittedPage() {
   return (
     <main
       id="main-content"
-      className="flex min-h-screen flex-col items-center justify-center px-6
-                 bg-gradient-to-br from-slate-50 via-white to-indigo-50"
+      className="relative flex min-h-screen flex-col items-center justify-center px-6
+                 overflow-hidden"
     >
-      <div className="max-w-md w-full animate-fade-in-up">
-        <div className="rounded-2xl border border-slate-200 bg-white/80 backdrop-blur-sm shadow-lg shadow-slate-200/50 px-8 py-10 text-center space-y-6">
+      <Image
+        src="/candidate-bg.png"
+        alt=""
+        fill
+        priority
+        aria-hidden="true"
+        className="object-cover -z-10 animate-[slow-pan_20s_ease-in-out_infinite]"
+      />
+      <div className="max-w-lg w-full animate-fade-in-up">
+        <div className="relative overflow-hidden rounded-2xl border border-white/40 bg-white/80 backdrop-blur-md shadow-xl shadow-slate-200/50 px-8 py-10 text-center space-y-6">
+          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-400 via-emerald-600 to-emerald-400" aria-hidden="true" />
           <div
             className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl
-                       bg-gradient-to-br from-emerald-600 to-emerald-500 text-white shadow-md"
+                       bg-gradient-to-br from-emerald-600 to-emerald-500 text-white shadow-md
+                       animate-[soft-glow_2.4s_ease-out_1]"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"

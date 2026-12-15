@@ -28,7 +28,7 @@ export default function StatusPage() {
   const badge = getStatusBadge(session.status);
 
   return (
-    <main id="main-content" className="min-h-screen bg-slate-50 px-6 py-12">
+    <main id="main-content" className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-indigo-50 px-6 py-12">
       <div className="max-w-2xl mx-auto">
         {/* Header */}
         <div className="mb-8">
@@ -39,7 +39,7 @@ export default function StatusPage() {
         </div>
 
         {/* Assessment Info Card */}
-        <div className="bg-white rounded-lg border border-slate-200 p-6 mb-6">
+        <div className="bg-white/90 backdrop-blur-sm rounded-xl border border-slate-200/80 shadow-sm p-6 animate-fade-in-up mb-6">
           <div className="space-y-4">
             <div>
               <p className="text-sm font-medium text-slate-600">Role</p>
@@ -63,7 +63,7 @@ export default function StatusPage() {
         </div>
 
         {/* Status Card */}
-        <div className="bg-white rounded-lg border border-slate-200 p-6 mb-6">
+        <div className="bg-white/90 backdrop-blur-sm rounded-xl border border-slate-200/80 shadow-sm p-6 animate-fade-in-up mb-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg font-semibold text-slate-900">Status</h2>
             <span
@@ -104,7 +104,7 @@ export default function StatusPage() {
         </div>
 
         {/* What's Next Section */}
-        <div className="bg-white rounded-lg border border-slate-200 p-6 mb-6">
+        <div className="bg-white/90 backdrop-blur-sm rounded-xl border border-slate-200/80 shadow-sm p-6 animate-fade-in-up mb-6">
           <h2 className="text-lg font-semibold text-slate-900 mb-4">
             What&apos;s Next
           </h2>
@@ -214,7 +214,7 @@ export default function StatusPage() {
 
         {/* Progress Indicator */}
         {session.status === "in_progress" && (
-          <div className="bg-white rounded-lg border border-slate-200 p-6">
+          <div className="bg-white/90 backdrop-blur-sm rounded-xl border border-slate-200/80 shadow-sm p-6 animate-fade-in-up">
             <h3 className="text-lg font-semibold text-slate-900 mb-4">
               Progress
             </h3>
