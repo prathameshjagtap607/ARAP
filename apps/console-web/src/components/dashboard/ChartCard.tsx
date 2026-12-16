@@ -190,7 +190,7 @@ export default function ChartCard({
   };
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-6 shadow-card hover:shadow-card-hover hover:-translate-y-0.5 transition-all">
+    <div className="rounded-lg border border-slate-200 bg-white p-6 shadow-card hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-300 animate-fade-in-up">
       <h3 className="text-lg font-semibold text-slate-900 mb-4">{title}</h3>
       {renderChart()}
     </div>
