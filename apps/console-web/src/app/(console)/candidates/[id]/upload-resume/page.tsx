@@ -79,7 +79,7 @@ export default function UploadResumePage() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-slate-200 bg-white/90 backdrop-blur-sm shadow-card p-6 animate-fade-in-up">
         <input
           type="file"
           accept=".pdf,.docx,.txt"
@@ -90,7 +90,7 @@ export default function UploadResumePage() {
         <button
           type="submit"
           disabled={!canSubmit || (step !== 'idle' && step !== 'error')}
-          className="px-4 py-2 bg-slate-900 text-white font-medium rounded-lg hover:bg-slate-800 disabled:opacity-50"
+          className="px-4 py-2 bg-slate-900 text-white font-medium rounded-lg hover:bg-slate-800 active:scale-95 disabled:opacity-50 disabled:active:scale-100 transition-all"
         >
           Upload &amp; Analyze
         </button>

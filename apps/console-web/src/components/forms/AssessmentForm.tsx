@@ -84,7 +84,7 @@ export default function AssessmentForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6 max-w-2xl">
+    <form onSubmit={handleSubmit} className="space-y-6 max-w-2xl rounded-xl border border-slate-200 bg-white/90 backdrop-blur-sm shadow-card p-6 animate-fade-in-up">
       {/* Error Alert */}
       {submitError && (
         <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3">
@@ -223,14 +223,14 @@ export default function AssessmentForm({
         <button
           type="submit"
           disabled={loading}
-          className="px-6 py-2 bg-slate-900 text-white font-medium rounded-lg hover:bg-slate-800 disabled:opacity-50 focus:outline focus:outline-2 focus:outline-offset-2"
+          className="px-6 py-2 bg-slate-900 text-white font-medium rounded-lg hover:bg-slate-800 active:scale-95 disabled:opacity-50 disabled:active:scale-100 transition-all focus:outline focus:outline-2 focus:outline-offset-2"
         >
           {loading ? 'Saving...' : isEditing ? 'Update Assessment' : 'Create Assessment'}
         </button>
         <button
           type="button"
           onClick={() => router.back()}
-          className="px-6 py-2 border border-slate-300 text-slate-900 font-medium rounded-lg hover:bg-slate-50 focus:outline focus:outline-2 focus:outline-offset-2"
+          className="px-6 py-2 border border-slate-300 text-slate-900 font-medium rounded-lg hover:bg-slate-50 active:scale-95 transition-all focus:outline focus:outline-2 focus:outline-offset-2"
         >
           Cancel
         </button>

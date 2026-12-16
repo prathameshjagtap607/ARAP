@@ -38,10 +38,10 @@ export default function AdminPage() {
             <button
               key={tab.id}
               onClick={() => handleTabChange(tab.id)}
-              className={`pb-3 text-sm font-medium border-b-2 transition-colors ${
+              className={`pb-3 text-sm font-medium border-b-2 transition-all duration-300 ${
                 activeTab === tab.id
                   ? "border-slate-800 text-slate-900"
-                  : "border-transparent text-slate-500 hover:text-slate-700"
+                  : "border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300"
               }`}
             >
               {tab.label}

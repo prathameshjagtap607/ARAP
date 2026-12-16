@@ -134,7 +134,7 @@ export default function InviteForm({ sessionId, jobTitle, orgId = '', durationMi
         <div className="flex gap-3">
           <button
             onClick={() => router.push('/assessments')}
-            className="px-6 py-2 bg-slate-900 text-white font-medium rounded-lg hover:bg-slate-800 focus:outline focus:outline-2 focus:outline-offset-2"
+            className="px-6 py-2 bg-slate-900 text-white font-medium rounded-lg hover:bg-slate-800 active:scale-95 transition-all focus:outline focus:outline-2 focus:outline-offset-2"
           >
             Back to Assessments
           </button>
@@ -143,7 +143,7 @@ export default function InviteForm({ sessionId, jobTitle, orgId = '', durationMi
               setSuccess(false);
               setEmailSent(false);
             }}
-            className="px-6 py-2 border border-slate-300 text-slate-900 font-medium rounded-lg hover:bg-slate-50"
+            className="px-6 py-2 border border-slate-300 text-slate-900 font-medium rounded-lg hover:bg-slate-50 active:scale-95 transition-all"
           >
             Send Another
           </button>
@@ -153,7 +153,7 @@ export default function InviteForm({ sessionId, jobTitle, orgId = '', durationMi
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6 max-w-xl">
+    <form onSubmit={handleSubmit} className="space-y-6 max-w-xl rounded-xl border border-slate-200 bg-white/90 backdrop-blur-sm shadow-card p-6 animate-fade-in-up">
       <div className="bg-blue-50 border border-blue-200 rounded-lg px-4 py-3">
         <p className="text-sm text-blue-900">
           <strong>Assessment:</strong> {jobTitle}
@@ -183,7 +183,7 @@ export default function InviteForm({ sessionId, jobTitle, orgId = '', durationMi
           onChange={(e) => setName(e.target.value)}
           placeholder="John Doe"
           disabled={loading}
-          className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline focus:outline-2 focus:outline-offset-2"
+          className="w-full px-3 py-2 border border-slate-300 rounded-lg transition-all focus:outline focus:outline-2 focus:outline-offset-2 focus:border-brand-400"
         />
       </div>
 
@@ -198,7 +198,7 @@ export default function InviteForm({ sessionId, jobTitle, orgId = '', durationMi
           onChange={(e) => setEmail(e.target.value)}
           placeholder="candidate@example.com"
           disabled={loading}
-          className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline focus:outline-2 focus:outline-offset-2"
+          className="w-full px-3 py-2 border border-slate-300 rounded-lg transition-all focus:outline focus:outline-2 focus:outline-offset-2 focus:border-brand-400"
         />
       </div>
 
@@ -226,7 +226,7 @@ export default function InviteForm({ sessionId, jobTitle, orgId = '', durationMi
         <button
           type="submit"
           disabled={loading}
-          className="px-6 py-2 bg-slate-900 text-white font-medium rounded-lg hover:bg-slate-800 disabled:opacity-50 focus:outline focus:outline-2 focus:outline-offset-2"
+          className="px-6 py-2 bg-slate-900 text-white font-medium rounded-lg hover:bg-slate-800 active:scale-95 disabled:opacity-50 disabled:active:scale-100 transition-all focus:outline focus:outline-2 focus:outline-offset-2"
         >
           {loading ? 'Processing…' : 'Send Invite'}
         </button>
@@ -234,7 +234,7 @@ export default function InviteForm({ sessionId, jobTitle, orgId = '', durationMi
           type="button"
           onClick={() => router.back()}
           disabled={loading}
-          className="px-6 py-2 border border-slate-300 text-slate-900 font-medium rounded-lg hover:bg-slate-50"
+          className="px-6 py-2 border border-slate-300 text-slate-900 font-medium rounded-lg hover:bg-slate-50 active:scale-95 transition-all"
         >
           Cancel
         </button>
