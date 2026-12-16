@@ -87,7 +87,7 @@ export default function CandidatesPage() {
       expired: 'bg-red-50 text-red-700',
     };
     return (
-      <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium ${styles[status as keyof typeof styles] || 'bg-gray-100 text-gray-800'}`}>
+      <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors duration-300 ${styles[status as keyof typeof styles] || 'bg-gray-100 text-gray-800'}`}>
         <span className="h-1.5 w-1.5 rounded-full bg-current" />
         {status.charAt(0).toUpperCase() + status.slice(1)}
       </span>
@@ -144,9 +144,9 @@ export default function CandidatesPage() {
 
       {loading ? (
         <div className="rounded-xl border border-slate-200 bg-white/90 backdrop-blur-sm p-6 shadow-card animate-pulse space-y-3">
-          <div className="h-10 bg-slate-100 rounded w-full" />
-          <div className="h-10 bg-slate-100 rounded w-full" />
-          <div className="h-10 bg-slate-100 rounded w-full" />
+          <div className="h-10 bg-gradient-to-r from-slate-200 via-slate-100 to-slate-200 rounded w-full" />
+          <div className="h-10 bg-gradient-to-r from-slate-200 via-slate-100 to-slate-200 rounded w-full" />
+          <div className="h-10 bg-gradient-to-r from-slate-200 via-slate-100 to-slate-200 rounded w-full" />
         </div>
       ) : sessions.length === 0 ? (
         <div className="rounded-xl border border-slate-200 bg-white/90 backdrop-blur-sm px-4 py-12 text-center shadow-card">
@@ -229,7 +229,7 @@ export default function CandidatesPage() {
                     )}
                     {session.status === 'completed' && (
                       session.reviewed ? (
-                        <span className="text-xs font-semibold text-slate-400 bg-slate-100 rounded-lg px-3 py-1.5">Reviewed</span>
+                        <span className="text-xs font-semibold text-slate-400 bg-gradient-to-r from-slate-200 via-slate-100 to-slate-200 rounded-lg px-3 py-1.5">Reviewed</span>
                       ) : (
                         <button
                           onClick={() => handleMarkReviewed(session.id)}

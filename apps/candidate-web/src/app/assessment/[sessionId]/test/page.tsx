@@ -236,10 +236,10 @@ export default function QuestionPage() {
               key={q.id}
               onClick={() => dispatch({ type: "SET_INDEX", index: i })}
               aria-label={`Question ${i + 1}${isComplete ? " (answered)" : ""}`}
-              className={`w-8 h-8 rounded-full text-sm font-medium border
+              className={`w-8 h-8 rounded-full text-sm font-medium border transition-all duration-200 hover:scale-110 active:scale-95
                 ${state.currentIndex === i ? "bg-slate-900 text-white border-slate-900" : ""}
-                ${isComplete && state.currentIndex !== i ? "bg-green-100 border-green-400 text-green-800" : ""}
-                ${!isComplete && state.currentIndex !== i ? "border-slate-300 text-slate-600" : ""}
+                ${isComplete && state.currentIndex !== i ? "bg-green-100 border-green-400 text-green-800 hover:bg-green-200" : ""}
+                ${!isComplete && state.currentIndex !== i ? "border-slate-300 text-slate-600 hover:border-slate-500 hover:bg-slate-50" : ""}
               `}
             >
               {i + 1}

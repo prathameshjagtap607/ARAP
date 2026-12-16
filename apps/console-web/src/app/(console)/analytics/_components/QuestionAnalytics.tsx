@@ -44,8 +44,8 @@ export default function QuestionAnalytics() {
   if (loading) {
     return (
       <div className="rounded-lg border border-slate-200 bg-white/90 backdrop-blur-sm p-6 animate-pulse">
-        <div className="h-6 bg-slate-200 rounded w-40 mb-4" />
-        <div className="h-64 bg-slate-100 rounded" />
+        <div className="h-6 bg-gradient-to-r from-slate-200 via-slate-100 to-slate-200 rounded w-40 mb-4" />
+        <div className="h-64 bg-gradient-to-r from-slate-200 via-slate-100 to-slate-200 rounded" />
       </div>
     );
   }

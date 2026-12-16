@@ -234,9 +234,9 @@ export default function HRDashboardPage() {
           <div className="px-6 py-12 text-center">
             <div className="inline-block">
               <div className="animate-pulse space-y-4">
-                <div className="h-12 bg-slate-200 rounded w-96"></div>
-                <div className="h-12 bg-slate-200 rounded w-96"></div>
-                <div className="h-12 bg-slate-200 rounded w-96"></div>
+                <div className="h-12 bg-gradient-to-r from-slate-200 via-slate-100 to-slate-200 rounded w-96"></div>
+                <div className="h-12 bg-gradient-to-r from-slate-200 via-slate-100 to-slate-200 rounded w-96"></div>
+                <div className="h-12 bg-gradient-to-r from-slate-200 via-slate-100 to-slate-200 rounded w-96"></div>
               </div>
             </div>
           </div>
@@ -289,7 +289,7 @@ export default function HRDashboardPage() {
                     </td>
                     <td className="px-6 py-4">
                       <span
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium ${
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors duration-300 ${
                           statusBadgeMap[session.status]?.color === 'amber'
                             ? 'bg-amber-50 text-amber-700'
                             : statusBadgeMap[session.status]?.color === 'green'

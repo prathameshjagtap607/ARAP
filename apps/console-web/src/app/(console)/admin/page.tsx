@@ -193,9 +193,9 @@ export default function AdminPage() {
 
         {usersLoading ? (
           <div className="rounded-xl border border-slate-200 bg-white/90 backdrop-blur-sm p-6 shadow-card animate-pulse space-y-3">
-            <div className="h-10 bg-slate-100 rounded w-full" />
-            <div className="h-10 bg-slate-100 rounded w-full" />
-            <div className="h-10 bg-slate-100 rounded w-full" />
+            <div className="h-10 bg-gradient-to-r from-slate-200 via-slate-100 to-slate-200 rounded w-full" />
+            <div className="h-10 bg-gradient-to-r from-slate-200 via-slate-100 to-slate-200 rounded w-full" />
+            <div className="h-10 bg-gradient-to-r from-slate-200 via-slate-100 to-slate-200 rounded w-full" />
           </div>
         ) : users.length === 0 ? (
           <div className="text-center py-8 text-slate-500">
