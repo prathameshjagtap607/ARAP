@@ -37,12 +37,12 @@ export default function AssessmentTable({
 
   if (assessments.length === 0) {
     return (
-      <div className="text-center py-12 rounded-xl border border-slate-200 bg-white shadow-card">
+      <div className="text-center py-12 rounded-xl border border-slate-200 bg-white/90 backdrop-blur-sm shadow-card animate-fade-in-up">
         <AssessmentsIcon className="h-10 w-10 mx-auto mb-3 text-slate-300" />
         <p className="text-slate-500 mb-4">No assessments yet</p>
         <Link
           href="/assessments/create"
-          className="inline-block px-4 py-2 bg-brand-600 text-white font-medium rounded-lg hover:bg-brand-700 shadow-sm transition-colors"
+          className="inline-block px-4 py-2 bg-brand-600 text-white font-medium rounded-lg hover:bg-brand-700 shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all"
         >
           Create First Assessment
         </Link>
@@ -51,7 +51,7 @@ export default function AssessmentTable({
   }
 
   return (
-    <div className="overflow-x-auto border border-slate-200 rounded-xl bg-white shadow-card">
+    <div className="overflow-x-auto border border-slate-200 rounded-xl bg-white/90 backdrop-blur-sm shadow-card animate-fade-in-up">
       <table className="w-full">
         <thead className="bg-slate-50 border-b border-slate-200">
           <tr>
@@ -76,7 +76,7 @@ export default function AssessmentTable({
           {assessments.map((assessment) => (
             <tr
               key={assessment.id}
-              className="border-b border-slate-100 hover:bg-slate-50 transition-colors"
+              className="border-b border-slate-100 hover:bg-slate-50 hover:shadow-sm transition-all duration-200"
             >
               <td className="px-6 py-4 text-sm text-slate-900 font-medium">
                 {assessment.title}
@@ -93,14 +93,14 @@ export default function AssessmentTable({
               <td className="px-6 py-4 text-right space-x-2">
                 <Link
                   href={`/assessments/${assessment.id}/invite`}
-                  className="inline-block text-xs font-semibold text-emerald-700 hover:text-white bg-emerald-50 hover:bg-emerald-600 border border-emerald-200 rounded-lg px-3 py-1.5 transition-colors"
+                  className="inline-block text-xs font-semibold text-emerald-700 hover:text-white bg-emerald-50 hover:bg-emerald-600 border border-emerald-200 rounded-lg px-3 py-1.5 transition-all active:scale-95"
                 >
                   Invite
                 </Link>
                 <button
                   onClick={() => handleDelete(assessment.id)}
                   disabled={deleting === assessment.id}
-                  className="inline-block text-xs font-semibold text-red-700 hover:text-white bg-red-50 hover:bg-red-600 border border-red-200 rounded-lg px-3 py-1.5 transition-colors disabled:opacity-50"
+                  className="inline-block text-xs font-semibold text-red-700 hover:text-white bg-red-50 hover:bg-red-600 border border-red-200 rounded-lg px-3 py-1.5 transition-all active:scale-95 disabled:opacity-50 disabled:active:scale-100"
                 >
                   {deleting === assessment.id ? 'Deleting...' : 'Delete'}
                 </button>

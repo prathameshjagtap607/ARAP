@@ -136,7 +136,7 @@ export default function AdminPage() {
         {showCreateUserForm && (
           <form
             onSubmit={handleCreateUser}
-            className="rounded-lg border border-slate-200 bg-white p-4 flex flex-wrap gap-3 items-end shadow-card"
+            className="rounded-lg border border-slate-200 bg-white/90 backdrop-blur-sm p-4 flex flex-wrap gap-3 items-end shadow-card"
           >
             <div className="flex flex-col gap-1">
               <label className="text-xs font-medium text-slate-600">Email</label>
@@ -192,7 +192,7 @@ export default function AdminPage() {
         )}
 
         {usersLoading ? (
-          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-card animate-pulse space-y-3">
+          <div className="rounded-xl border border-slate-200 bg-white/90 backdrop-blur-sm p-6 shadow-card animate-pulse space-y-3">
             <div className="h-10 bg-slate-100 rounded w-full" />
             <div className="h-10 bg-slate-100 rounded w-full" />
             <div className="h-10 bg-slate-100 rounded w-full" />
@@ -203,7 +203,7 @@ export default function AdminPage() {
             <p>No users found</p>
           </div>
         ) : (
-          <div className="rounded-xl border border-slate-200 bg-white overflow-hidden overflow-x-auto shadow-card">
+          <div className="rounded-xl border border-slate-200 bg-white/90 backdrop-blur-sm overflow-hidden overflow-x-auto shadow-card">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50">

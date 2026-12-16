@@ -36,8 +36,8 @@ def get_score_trends(
         JOIN job_assessments j ON j.id = s.job_assessment_id
         WHERE s.org_id = :org_id
           AND s.status = 'completed'
-          AND (:dept IS NULL OR j.department = :dept)
-          AND (:role IS NULL OR j.title = :role)
+          AND (CAST(:dept AS text) IS NULL OR j.department = CAST(:dept AS text))
+          AND (CAST(:role AS text) IS NULL OR j.title = CAST(:role AS text))
           AND s.completed_at BETWEEN :from_date AND :to_date
         GROUP BY 1
         ORDER BY 1
@@ -54,8 +54,8 @@ def get_score_trends(
         LATERAL jsonb_each_text(r.score_rollup->'composite_scores') AS comp(key, value)
         WHERE s.org_id = :org_id
           AND s.status = 'completed'
-          AND (:dept IS NULL OR j.department = :dept)
-          AND (:role IS NULL OR j.title = :role)
+          AND (CAST(:dept AS text) IS NULL OR j.department = CAST(:dept AS text))
+          AND (CAST(:role AS text) IS NULL OR j.title = CAST(:role AS text))
           AND s.completed_at BETWEEN :from_date AND :to_date
         GROUP BY 1, 2
         ORDER BY 1, 2
@@ -114,8 +114,8 @@ def get_funnel(
         JOIN job_assessments j ON j.id = s.job_assessment_id
         LEFT JOIN hiring_reports r ON r.session_id = s.id
         WHERE s.org_id = :org_id
-          AND (:dept IS NULL OR j.department = :dept)
-          AND (:role IS NULL OR j.title = :role)
+          AND (CAST(:dept AS text) IS NULL OR j.department = CAST(:dept AS text))
+          AND (CAST(:role AS text) IS NULL OR j.title = CAST(:role AS text))
           AND s.invited_at BETWEEN :from_date AND :to_date
         GROUP BY j.department, j.title
         ORDER BY total_invited DESC
@@ -187,7 +187,7 @@ def get_question_analytics(
         JOIN assessment_sessions s ON s.id = qs.session_id
         LEFT JOIN hiring_reports r ON r.session_id = s.id
         WHERE sq.org_id = :org_id
-          AND (:job_assessment_id IS NULL OR s.job_assessment_id = :job_assessment_id)
+          AND (CAST(:job_assessment_id AS uuid) IS NULL OR s.job_assessment_id = CAST(:job_assessment_id AS uuid))
           AND s.completed_at BETWEEN :from_date AND :to_date
         GROUP BY sq.category, sq.difficulty
         ORDER BY sq.category, sq.difficulty
@@ -302,8 +302,8 @@ def get_skill_trends(
         LATERAL jsonb_each_text(COALESCE(r.score_rollup->'competency_scores', '{}'::jsonb)) AS comp(key, value)
         WHERE s.org_id = :org_id
           AND s.status = 'completed'
-          AND (:dept IS NULL OR j.department = :dept)
-          AND (:role IS NULL OR j.title = :role)
+          AND (CAST(:dept AS text) IS NULL OR j.department = CAST(:dept AS text))
+          AND (CAST(:role AS text) IS NULL OR j.title = CAST(:role AS text))
           AND s.completed_at BETWEEN :from_date AND :to_date
         GROUP BY 1, 2
         ORDER BY 1, 2

@@ -52,7 +52,7 @@ export default function PromptsTab() {
   return (
     <div className="space-y-6">
       {Object.entries(grouped).map(([agentName, versions]) => (
-        <div key={agentName} className="rounded-lg border border-slate-200 bg-white overflow-hidden">
+        <div key={agentName} className="rounded-lg border border-slate-200 bg-white/90 backdrop-blur-sm overflow-hidden">
           <div className="px-4 py-3 bg-slate-50 border-b border-slate-200">
             <h3 className="text-sm font-semibold text-slate-700">{agentName}</h3>
           </div>
@@ -67,7 +67,7 @@ export default function PromptsTab() {
             </thead>
             <tbody className="divide-y divide-slate-100">
               {versions.map((v) => (
-                <tr key={v.id} className="hover:bg-slate-50">
+                <tr key={v.id} className="hover:bg-slate-50 hover:shadow-sm transition-all duration-200">
                   <td className="px-4 py-2 font-mono text-slate-700">{v.version}</td>
                   <td className="px-4 py-2 text-slate-500">{new Date(v.created_at).toLocaleDateString()}</td>
                   <td className="px-4 py-2">

@@ -33,7 +33,7 @@ export default function SkillTrends() {
 
   if (loading) {
     return (
-      <div className="rounded-lg border border-slate-200 bg-white p-6 animate-pulse">
+      <div className="rounded-lg border border-slate-200 bg-white/90 backdrop-blur-sm p-6 animate-pulse">
         <div className="h-6 bg-slate-200 rounded w-40 mb-4" />
         <div className="h-64 bg-slate-100 rounded" />
       </div>
@@ -50,7 +50,7 @@ export default function SkillTrends() {
 
   if (!hasData) {
     return (
-      <div className="rounded-lg border border-slate-200 bg-white p-6">
+      <div className="rounded-lg border border-slate-200 bg-white/90 backdrop-blur-sm p-6">
         <h3 className="text-lg font-semibold text-slate-900 mb-2">Skill Trends</h3>
         <div className="text-slate-500 text-sm py-12 text-center">
           <p className="font-medium">No trend data yet</p>
@@ -72,7 +72,7 @@ export default function SkillTrends() {
   });
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-6">
+    <div className="rounded-lg border border-slate-200 bg-white/90 backdrop-blur-sm p-6">
       <h3 className="text-lg font-semibold text-slate-900 mb-4">Skill Trends</h3>
       <ResponsiveContainer width="100%" height={300}>
         <LineChart data={chartData}>

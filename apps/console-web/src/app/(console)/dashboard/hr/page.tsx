@@ -221,7 +221,8 @@ export default function HRDashboardPage() {
       />
 
       {/* Recent Sessions Table */}
-      <div className="rounded-xl border border-slate-200 bg-white shadow-card overflow-hidden">
+      <div className="relative overflow-hidden rounded-xl border border-slate-200 bg-white/80 backdrop-blur-sm shadow-card animate-fade-in-up">
+        <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-400 via-brand-600 to-brand-400" aria-hidden="true" />
         <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
           <h2 className="text-base font-semibold text-slate-900">Recent Sessions</h2>
           <span className="text-xs font-medium text-slate-400">

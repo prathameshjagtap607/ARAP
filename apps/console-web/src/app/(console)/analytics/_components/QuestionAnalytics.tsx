@@ -43,7 +43,7 @@ export default function QuestionAnalytics() {
 
   if (loading) {
     return (
-      <div className="rounded-lg border border-slate-200 bg-white p-6 animate-pulse">
+      <div className="rounded-lg border border-slate-200 bg-white/90 backdrop-blur-sm p-6 animate-pulse">
         <div className="h-6 bg-slate-200 rounded w-40 mb-4" />
         <div className="h-64 bg-slate-100 rounded" />
       </div>
@@ -60,7 +60,7 @@ export default function QuestionAnalytics() {
 
   if (rows.length === 0) {
     return (
-      <div className="rounded-lg border border-slate-200 bg-white p-6 text-slate-500 text-sm text-center py-12">
+      <div className="rounded-lg border border-slate-200 bg-white/90 backdrop-blur-sm p-6 text-slate-500 text-sm text-center py-12">
         No question data available
       </div>
     );
@@ -68,7 +68,7 @@ export default function QuestionAnalytics() {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <div className="rounded-lg border border-slate-200 bg-white p-6">
+      <div className="rounded-lg border border-slate-200 bg-white/90 backdrop-blur-sm p-6">
         <h3 className="text-lg font-semibold text-slate-900 mb-4">Category Distribution</h3>
         <ResponsiveContainer width="100%" height={260}>
           <PieChart>
@@ -83,7 +83,7 @@ export default function QuestionAnalytics() {
         </ResponsiveContainer>
       </div>
 
-      <div className="rounded-lg border border-slate-200 bg-white p-6">
+      <div className="rounded-lg border border-slate-200 bg-white/90 backdrop-blur-sm p-6">
         <h3 className="text-lg font-semibold text-slate-900 mb-4">Difficulty Distribution</h3>
         <ResponsiveContainer width="100%" height={260}>
           <BarChart data={difficultyData}>

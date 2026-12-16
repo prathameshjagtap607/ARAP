@@ -35,10 +35,10 @@ export default function SummaryCard({
         onClick,
         type: "button" as const,
         className:
-          "relative overflow-hidden w-full text-left rounded-xl border border-slate-200 bg-white p-6 shadow-card hover:shadow-card-hover hover:border-brand-300 cursor-pointer transition-all",
+          "group relative overflow-hidden w-full text-left rounded-xl border border-slate-200 bg-white/80 backdrop-blur-sm p-6 shadow-card hover:shadow-card-hover hover:border-brand-300 hover:-translate-y-0.5 cursor-pointer transition-all duration-300 animate-fade-in-up",
       }
     : {
-        className: "relative overflow-hidden rounded-xl border border-slate-200 bg-white p-6 shadow-card hover:shadow-card-hover transition-all",
+        className: "group relative overflow-hidden rounded-xl border border-slate-200 bg-white/80 backdrop-blur-sm p-6 shadow-card hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-300 animate-fade-in-up",
       };
 
   if (loading) {
@@ -58,6 +58,10 @@ export default function SummaryCard({
 
   return (
     <Container {...containerProps}>
+      <div
+        className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-400 via-brand-600 to-brand-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        aria-hidden="true"
+      />
       <div className="relative">
         {badge && (
           <div
@@ -69,7 +73,7 @@ export default function SummaryCard({
 
         <div className="flex items-center gap-3">
           {icon && (
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600 transition-transform duration-300 group-hover:scale-110">
               {icon}
             </span>
           )}

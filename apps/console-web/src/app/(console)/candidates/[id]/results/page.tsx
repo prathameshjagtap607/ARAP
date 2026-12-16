@@ -61,14 +61,14 @@ export default function ResultsPage() {
         <h1 className="text-2xl font-bold text-slate-900">Assessment Results</h1>
         <button
           onClick={() => router.back()}
-          className="px-4 py-2 border border-slate-300 rounded-lg text-sm font-medium text-slate-900 hover:bg-slate-50"
+          className="px-4 py-2 border border-slate-300 rounded-lg text-sm font-medium text-slate-900 hover:bg-slate-50 active:scale-95 transition-all"
         >
           Back
         </button>
       </div>
 
       {/* DISC Profile Card */}
-      <div className="rounded-lg border border-slate-200 bg-white p-6 space-y-4">
+      <div className="rounded-lg border border-slate-200 bg-white/90 backdrop-blur-sm p-6 space-y-4 animate-fade-in-up">
         <div className="grid grid-cols-3 gap-4">
           <div>
             <p className="text-xs text-slate-600 mb-1">Primary DISC Style</p>
@@ -98,7 +98,7 @@ export default function ResultsPage() {
           Framework §11. Additive: renders only when present, never replaces
           or alters any existing report section below. */}
       {full.developmental_insights && (
-        <div className="rounded-lg border border-indigo-200 bg-indigo-50/50 p-6 space-y-4">
+        <div className="rounded-lg border border-indigo-200 bg-indigo-50/50 p-6 space-y-4 animate-fade-in-up">
           <div>
             <h2 className="text-lg font-semibold text-slate-900">Developmental Insights</h2>
             <p className="text-xs text-slate-500 mt-1">
@@ -186,7 +186,7 @@ export default function ResultsPage() {
           candidate answered both the natural and adaptive prompt; never
           blocks or alters any other section of this page. */}
       {answers.some((a) => a.answer_text && a.adaptive_answer_text) && (
-        <div className="rounded-lg border border-slate-200 bg-white p-6 space-y-4">
+        <div className="rounded-lg border border-slate-200 bg-white/90 backdrop-blur-sm p-6 space-y-4 animate-fade-in-up">
           <div>
             <h2 className="text-lg font-semibold text-slate-900">
               Natural vs. Adaptive Response
@@ -227,7 +227,7 @@ export default function ResultsPage() {
           Framework §7 (Ranking format). Additive: only shown for questions
           the candidate actually answered in ranking form. */}
       {answers.some((a) => a.ranking_order && a.ranking_order.length > 0) && (
-        <div className="rounded-lg border border-slate-200 bg-white p-6 space-y-4">
+        <div className="rounded-lg border border-slate-200 bg-white/90 backdrop-blur-sm p-6 space-y-4 animate-fade-in-up">
           <h2 className="text-lg font-semibold text-slate-900">Ranking Responses</h2>
           <div className="space-y-4">
             {answers
@@ -252,7 +252,7 @@ export default function ResultsPage() {
           Framework §7 (Reflection format). Additive: only shown for
           questions the candidate actually answered in free-text form. */}
       {answers.some((a) => a.reflection_text) && (
-        <div className="rounded-lg border border-slate-200 bg-white p-6 space-y-4">
+        <div className="rounded-lg border border-slate-200 bg-white/90 backdrop-blur-sm p-6 space-y-4 animate-fade-in-up">
           <h2 className="text-lg font-semibold text-slate-900">Reflection Responses</h2>
           <div className="space-y-4">
             {answers
@@ -275,7 +275,7 @@ export default function ResultsPage() {
       {answers.some(
         (a) => a.answer_text && !a.adaptive_answer_text && !a.ranking_order && !a.reflection_text
       ) && (
-        <div className="rounded-lg border border-slate-200 bg-white p-6 space-y-4">
+        <div className="rounded-lg border border-slate-200 bg-white/90 backdrop-blur-sm p-6 space-y-4 animate-fade-in-up">
           <h2 className="text-lg font-semibold text-slate-900">Other Responses</h2>
           <div className="space-y-4">
             {answers
@@ -304,14 +304,14 @@ export default function ResultsPage() {
       ) : (
         <>
           {/* Executive Summary */}
-          <div className="rounded-lg border border-slate-200 bg-white p-6">
+          <div className="rounded-lg border border-slate-200 bg-white/90 backdrop-blur-sm p-6 animate-fade-in-up">
             <h2 className="text-lg font-semibold text-slate-900 mb-3">Executive Summary</h2>
             <p className="text-slate-700 text-sm leading-relaxed">{full.executive_summary}</p>
           </div>
 
           {/* Strengths */}
           {full.strengths && full.strengths.length > 0 && (
-            <div className="rounded-lg border border-slate-200 bg-white p-6">
+            <div className="rounded-lg border border-slate-200 bg-white/90 backdrop-blur-sm p-6 animate-fade-in-up">
               <h2 className="text-lg font-semibold text-slate-900 mb-3">Strengths</h2>
               <ul className="space-y-2">
                 {full.strengths.map((strength, i) => (

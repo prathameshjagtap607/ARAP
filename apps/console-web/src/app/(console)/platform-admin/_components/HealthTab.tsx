@@ -6,7 +6,7 @@ import type { FraudFlagStats, HealthOverview, IncidentEntry } from "../_lib/type
 
 function StatTile({ label, value }: { label: string; value: string | number }) {
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-4 text-center">
+    <div className="rounded-lg border border-slate-200 bg-white/90 backdrop-blur-sm p-4 text-center">
       <div className="text-2xl font-bold text-slate-900">{value}</div>
       <div className="text-sm text-slate-500 mt-1">{label}</div>
     </div>
@@ -60,7 +60,7 @@ export default function HealthTab() {
         </div>
       )}
 
-      <div className="rounded-lg border border-slate-200 bg-white p-6">
+      <div className="rounded-lg border border-slate-200 bg-white/90 backdrop-blur-sm p-6">
         <h3 className="text-sm font-semibold text-slate-700 mb-4">Incidents (Last 7 Days)</h3>
         {incidents.length === 0 ? (
           <p className="text-slate-400 text-sm text-center py-4">No incidents</p>
@@ -79,7 +79,7 @@ export default function HealthTab() {
       </div>
 
       {fraud && (
-        <div className="rounded-lg border border-slate-200 bg-white p-6">
+        <div className="rounded-lg border border-slate-200 bg-white/90 backdrop-blur-sm p-6">
           <h3 className="text-sm font-semibold text-slate-700 mb-4">Fraud Flag Summary</h3>
           <div className="grid grid-cols-3 gap-4">
             <StatTile label="Total Flags" value={fraud.total_flags} />

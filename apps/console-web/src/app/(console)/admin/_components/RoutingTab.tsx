@@ -32,7 +32,7 @@ export default function RoutingTab() {
   if (error) return <div className="text-red-600 text-sm p-4 border border-red-200 rounded-lg">Failed to load routing config: {error}</div>;
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-white overflow-hidden">
+    <div className="rounded-lg border border-slate-200 bg-white/90 backdrop-blur-sm overflow-hidden">
       <table className="w-full text-sm">
         <thead className="bg-slate-50 text-slate-600">
           <tr>
@@ -48,7 +48,7 @@ export default function RoutingTab() {
           {configs.map((c) => {
             const edit = editing[c.agent_name] ?? {};
             return (
-              <tr key={c.agent_name} className="hover:bg-slate-50">
+              <tr key={c.agent_name} className="hover:bg-slate-50 hover:shadow-sm transition-all duration-200">
                 <td className="px-4 py-3 font-mono text-slate-700">{c.agent_name}</td>
                 <td className="px-4 py-3">
                   <input

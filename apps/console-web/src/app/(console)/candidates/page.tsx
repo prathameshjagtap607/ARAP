@@ -117,14 +117,14 @@ export default function CandidatesPage() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search by name, email, or assessment..."
-          className="w-full max-w-sm px-4 py-2 border border-slate-200 bg-white rounded-lg text-sm shadow-card focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-brand-400"
+          className="w-full max-w-sm px-4 py-2 border border-slate-200 bg-white/90 backdrop-blur-sm rounded-lg text-sm shadow-card focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-brand-400"
         />
 
         {isAdmin && (
           <select
             value={filterUserId}
             onChange={(e) => setFilterUserId(e.target.value)}
-            className="px-4 py-2 border border-slate-200 bg-white rounded-lg text-sm shadow-card focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-brand-400"
+            className="px-4 py-2 border border-slate-200 bg-white/90 backdrop-blur-sm rounded-lg text-sm shadow-card focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-brand-400"
           >
             <option value="">All Users</option>
             {userOptions.map((u) => (
@@ -143,13 +143,13 @@ export default function CandidatesPage() {
       )}
 
       {loading ? (
-        <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-card animate-pulse space-y-3">
+        <div className="rounded-xl border border-slate-200 bg-white/90 backdrop-blur-sm p-6 shadow-card animate-pulse space-y-3">
           <div className="h-10 bg-slate-100 rounded w-full" />
           <div className="h-10 bg-slate-100 rounded w-full" />
           <div className="h-10 bg-slate-100 rounded w-full" />
         </div>
       ) : sessions.length === 0 ? (
-        <div className="rounded-xl border border-slate-200 bg-white px-4 py-12 text-center shadow-card">
+        <div className="rounded-xl border border-slate-200 bg-white/90 backdrop-blur-sm px-4 py-12 text-center shadow-card">
           <InboxIcon className="h-10 w-10 mx-auto mb-3 text-slate-300" />
           <p className="text-slate-500">No assessment sessions yet</p>
           <Link
@@ -160,12 +160,12 @@ export default function CandidatesPage() {
           </Link>
         </div>
       ) : filteredSessions.length === 0 ? (
-        <div className="rounded-xl border border-slate-200 bg-white px-4 py-12 text-center shadow-card">
+        <div className="rounded-xl border border-slate-200 bg-white/90 backdrop-blur-sm px-4 py-12 text-center shadow-card">
           <InboxIcon className="h-10 w-10 mx-auto mb-3 text-slate-300" />
           <p className="text-slate-500">No candidates match your search</p>
         </div>
       ) : (
-        <div className="overflow-x-auto border border-slate-200 rounded-xl bg-white shadow-card">
+        <div className="overflow-x-auto border border-slate-200 rounded-xl bg-white/90 backdrop-blur-sm shadow-card animate-fade-in-up">
           <table className="w-full">
             <thead className="bg-slate-50 border-b border-slate-200">
               <tr>
@@ -194,7 +194,7 @@ export default function CandidatesPage() {
             </thead>
             <tbody>
               {filteredSessions.map((session) => (
-                <tr key={session.id} className="border-b border-slate-100 hover:bg-slate-50 transition-colors">
+                <tr key={session.id} className="border-b border-slate-100 hover:bg-slate-50 hover:shadow-sm transition-all duration-200">
                   <td className="px-6 py-4 text-sm text-slate-900 font-medium">
                     <div className="flex items-center gap-3">
                       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-700 text-xs font-bold uppercase">
@@ -222,7 +222,7 @@ export default function CandidatesPage() {
                     {session.status === 'completed' && (
                       <Link
                         href={`/candidates/${session.id}/results`}
-                        className="text-xs font-semibold text-blue-700 hover:text-white bg-blue-50 hover:bg-blue-600 border border-blue-200 rounded-lg px-3 py-1.5 transition-colors"
+                        className="text-xs font-semibold text-blue-700 hover:text-white bg-blue-50 hover:bg-blue-600 border border-blue-200 rounded-lg px-3 py-1.5 transition-all active:scale-95"
                       >
                         View Results
                       </Link>
@@ -234,7 +234,7 @@ export default function CandidatesPage() {
                         <button
                           onClick={() => handleMarkReviewed(session.id)}
                           disabled={reviewingId === session.id}
-                          className="text-xs font-semibold text-emerald-700 hover:text-white bg-emerald-50 hover:bg-emerald-600 border border-emerald-200 rounded-lg px-3 py-1.5 transition-colors disabled:opacity-50"
+                          className="text-xs font-semibold text-emerald-700 hover:text-white bg-emerald-50 hover:bg-emerald-600 border border-emerald-200 rounded-lg px-3 py-1.5 transition-all active:scale-95 disabled:opacity-50 disabled:active:scale-100"
                         >
                           {reviewingId === session.id ? 'Marking…' : 'Mark Reviewed'}
                         </button>
@@ -243,7 +243,7 @@ export default function CandidatesPage() {
                     <button
                       onClick={() => handleDelete(session.id)}
                       disabled={deletingId === session.id}
-                      className="text-xs font-semibold text-red-700 hover:text-white bg-red-50 hover:bg-red-600 border border-red-200 rounded-lg px-3 py-1.5 transition-colors disabled:opacity-50"
+                      className="text-xs font-semibold text-red-700 hover:text-white bg-red-50 hover:bg-red-600 border border-red-200 rounded-lg px-3 py-1.5 transition-all active:scale-95 disabled:opacity-50 disabled:active:scale-100"
                     >
                       {deletingId === session.id ? 'Deleting…' : 'Delete'}
                     </button>

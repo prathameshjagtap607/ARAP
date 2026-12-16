@@ -111,7 +111,7 @@ export default function AdminDashboardPage() {
       </div>
 
       {/* Users Table */}
-      <div className="rounded-lg border border-slate-200 bg-white overflow-hidden">
+      <div className="rounded-lg border border-slate-200 bg-white/90 backdrop-blur-sm overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-200">
           <h2 className="text-lg font-semibold text-slate-900">Users</h2>
         </div>
@@ -153,7 +153,7 @@ export default function AdminDashboardPage() {
                 {data.users.map((user) => (
                   <tr
                     key={user.id}
-                    className="border-b border-slate-200 hover:bg-slate-50 transition-colors"
+                    className="border-b border-slate-200 hover:bg-slate-50 hover:shadow-sm transition-all duration-200"
                   >
                     <td className="px-6 py-4 text-slate-900 font-medium">
                       {user.name}
@@ -184,7 +184,7 @@ export default function AdminDashboardPage() {
       </div>
 
       {/* Competencies Table */}
-      <div className="rounded-lg border border-slate-200 bg-white overflow-hidden">
+      <div className="rounded-lg border border-slate-200 bg-white/90 backdrop-blur-sm overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-200">
           <h2 className="text-lg font-semibold text-slate-900">Competencies</h2>
         </div>
@@ -226,7 +226,7 @@ export default function AdminDashboardPage() {
                 {data.competencies.map((competency) => (
                   <tr
                     key={competency.id}
-                    className="border-b border-slate-200 hover:bg-slate-50 transition-colors"
+                    className="border-b border-slate-200 hover:bg-slate-50 hover:shadow-sm transition-all duration-200"
                   >
                     <td className="px-6 py-4 text-slate-900 font-medium">
                       {competency.name}
@@ -249,7 +249,7 @@ export default function AdminDashboardPage() {
       </div>
 
       {/* Templates Table */}
-      <div className="rounded-lg border border-slate-200 bg-white overflow-hidden">
+      <div className="rounded-lg border border-slate-200 bg-white/90 backdrop-blur-sm overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-200">
           <h2 className="text-lg font-semibold text-slate-900">Role Templates</h2>
         </div>
@@ -285,7 +285,7 @@ export default function AdminDashboardPage() {
                 {data.templates.map((template) => (
                   <tr
                     key={template.id}
-                    className="border-b border-slate-200 hover:bg-slate-50 transition-colors"
+                    className="border-b border-slate-200 hover:bg-slate-50 hover:shadow-sm transition-all duration-200"
                   >
                     <td className="px-6 py-4 text-slate-900 font-medium">
                       {template.name}

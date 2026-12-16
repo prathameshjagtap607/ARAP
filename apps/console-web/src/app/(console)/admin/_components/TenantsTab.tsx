@@ -32,7 +32,7 @@ export default function TenantsTab() {
   }
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-white overflow-hidden">
+    <div className="rounded-lg border border-slate-200 bg-white/90 backdrop-blur-sm overflow-hidden">
       <table className="w-full text-sm">
         <thead className="bg-slate-50 text-slate-600">
           <tr>
@@ -46,7 +46,7 @@ export default function TenantsTab() {
         </thead>
         <tbody className="divide-y divide-slate-100">
           {tenants.map((t) => (
-            <tr key={t.id} className="hover:bg-slate-50">
+            <tr key={t.id} className="hover:bg-slate-50 hover:shadow-sm transition-all duration-200">
               <td className="px-4 py-3 font-medium text-slate-800">{t.name}</td>
               <td className="px-4 py-3 text-slate-600">{t.plan_tier}</td>
               <td className="px-4 py-3 text-right text-slate-600">{t.user_count}</td>

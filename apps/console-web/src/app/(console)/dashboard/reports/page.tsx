@@ -280,7 +280,7 @@ export default function ReportsDashboardPage() {
       </div>
 
       {/* Reports Table */}
-      <div className="rounded-xl border border-slate-200 bg-white shadow-card overflow-hidden">
+      <div className="rounded-xl border border-slate-200 bg-white/90 backdrop-blur-sm shadow-card overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-200 flex justify-between items-center">
           <h2 className="text-base font-semibold text-slate-900">Reports</h2>
           <span className="text-xs font-medium text-slate-400">
@@ -333,7 +333,7 @@ export default function ReportsDashboardPage() {
                   {data.reports.map((report) => (
                     <tr
                       key={report.id}
-                      className="border-b border-slate-100 hover:bg-slate-50 transition-colors"
+                      className="border-b border-slate-100 hover:bg-slate-50 hover:shadow-sm transition-all duration-200"
                     >
                       <td className="px-6 py-4 text-slate-900 font-medium">
                         {report.candidateName}
@@ -370,7 +370,7 @@ export default function ReportsDashboardPage() {
                         <button
                           onClick={() => handleDownload(report.sessionId)}
                           disabled={downloadingId === report.sessionId}
-                          className="text-xs font-medium text-brand-700 hover:text-white bg-brand-50 hover:bg-brand-600 border border-brand-200 rounded-lg px-3 py-1.5 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                          className="text-xs font-medium text-brand-700 hover:text-white bg-brand-50 hover:bg-brand-600 border border-brand-200 rounded-lg px-3 py-1.5 transition-all active:scale-95 disabled:opacity-50 disabled:active:scale-100 disabled:cursor-not-allowed"
                         >
                           {downloadingId === report.sessionId ? 'Downloading…' : 'Download'}
                         </button>
@@ -390,14 +390,14 @@ export default function ReportsDashboardPage() {
                 <button
                   onClick={() => setCurrentPage((prev) => Math.max(0, prev - 1))}
                   disabled={!canPrevious || loading}
-                  className="px-4 py-2 text-sm font-medium rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-4 py-2 text-sm font-medium rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 transition-all active:scale-95 disabled:opacity-50 disabled:active:scale-100 disabled:cursor-not-allowed"
                 >
                   Previous
                 </button>
                 <button
                   onClick={() => setCurrentPage((prev) => prev + 1)}
                   disabled={!canNext || loading}
-                  className="px-4 py-2 text-sm font-medium rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-4 py-2 text-sm font-medium rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 transition-all active:scale-95 disabled:opacity-50 disabled:active:scale-100 disabled:cursor-not-allowed"
                 >
                   Next
                 </button>
