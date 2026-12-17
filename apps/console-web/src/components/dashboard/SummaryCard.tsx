@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { SummaryCardProps } from "@/lib/types/dashboard";
 
 const badgeColorMap = {
@@ -29,6 +29,37 @@ export default function SummaryCard({
   onClick,
   loading,
 }: SummaryCardProps) {
+  // Only animate a count-up when a card finishes loading with a plain
+  // numeric value — never on initial mount (keeps static-prop usage, e.g.
+  // tests, rendering the exact final value immediately).
+  const wasLoadingRef = useRef(loading);
+  const numericTarget =
+    typeof value === "number" ? value : typeof value === "string" && /^\d+$/.test(value) ? Number(value) : null;
+  const [displayValue, setDisplayValue] = useState<number | null>(numericTarget);
+
+  useEffect(() => {
+    const justFinishedLoading = wasLoadingRef.current && !loading;
+    wasLoadingRef.current = loading;
+    if (!justFinishedLoading || numericTarget === null) {
+      setDisplayValue(numericTarget);
+      return;
+    }
+
+    let frame: number;
+    const duration = 600;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const progress = Math.min((now - start) / duration, 1);
+      setDisplayValue(Math.round(numericTarget * progress));
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loading, numericTarget]);
+
+  const displayedText = numericTarget !== null && displayValue !== null ? displayValue : value;
+
   const Container = onClick ? "button" : "div";
   const containerProps = onClick
     ? {
@@ -83,7 +114,7 @@ export default function SummaryCard({
 
             <div className="flex items-baseline gap-2">
               <span className="text-2xl font-extrabold tracking-tight text-slate-900">
-                {value}
+                {displayedText}
               </span>
 
               {trend && (

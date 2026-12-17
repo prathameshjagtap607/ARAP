@@ -13,7 +13,7 @@ export async function updateAssessment(
   data: CreateAssessmentRequest
 ): Promise<AssessmentResponse> {
   return apiFetch(`/job-assessments/${id}`, {
-    method: 'PUT',
+    method: 'PATCH',
     body: JSON.stringify(data),
   });
 }

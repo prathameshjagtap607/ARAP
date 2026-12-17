@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { sendInvite } from '@/lib/api/assessments';
 import { sendSessionInvite } from '@/lib/api/sessions';
@@ -42,6 +42,13 @@ export default function InviteForm({ sessionId, jobTitle, orgId = '', durationMi
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
   const [emailSent, setEmailSent] = useState(false);
+  const [toast, setToast] = useState<{ message: string; kind: 'success' | 'error' } | null>(null);
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = setTimeout(() => setToast(null), 4000);
+    return () => clearTimeout(timer);
+  }, [toast]);
 
   const loading = step !== 'idle';
 
@@ -110,16 +117,31 @@ export default function InviteForm({ sessionId, jobTitle, orgId = '', durationMi
       setName('');
       setEmail('');
       setFile(null);
+      setToast({ message: sent.email_sent ? 'Done — candidate notified by email.' : 'Done — candidate profile is ready.', kind: 'success' });
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to send invite');
+      const msg = err instanceof Error ? err.message : 'Failed to send invite';
+      setError(msg);
+      setToast({ message: 'Something went wrong sending the invite.', kind: 'error' });
     } finally {
       setStep('idle');
     }
   };
 
+  const toastEl = toast && (
+    <div
+      role="status"
+      className={`fixed top-4 right-4 z-50 rounded-lg px-4 py-3 shadow-xl text-sm font-medium text-white animate-fade-in-up ${
+        toast.kind === 'success' ? 'bg-emerald-600' : 'bg-red-600'
+      }`}
+    >
+      {toast.message}
+    </div>
+  );
+
   if (success) {
     return (
       <div className="space-y-6">
+        {toastEl}
         <div className="rounded-lg border border-green-200 bg-green-50 px-6 py-4">
           <h3 className="text-sm font-semibold text-green-900 mb-2">
             {emailSent ? 'Invite Sent!' : 'Candidate Ready — Invite Not Emailed'}
@@ -154,6 +176,7 @@ export default function InviteForm({ sessionId, jobTitle, orgId = '', durationMi
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6 max-w-xl rounded-xl border border-slate-200 bg-white/90 backdrop-blur-sm shadow-card p-6 animate-fade-in-up">
+      {toastEl}
       <div className="bg-blue-50 border border-blue-200 rounded-lg px-4 py-3">
         <p className="text-sm text-blue-900">
           <strong>Assessment:</strong> {jobTitle}

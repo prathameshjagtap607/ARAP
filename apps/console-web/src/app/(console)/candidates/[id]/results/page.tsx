@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import {
   getSessionReport,
@@ -41,7 +42,17 @@ export default function ResultsPage() {
     load();
   }, [id]);
 
-  if (loading) return <p className="text-center py-12">Loading results...</p>;
+  if (loading) {
+    return (
+      <div className="space-y-6 max-w-4xl">
+        <div className="rounded-xl border border-slate-200 bg-white/90 backdrop-blur-sm p-6 shadow-card animate-pulse space-y-3">
+          <div className="h-4 bg-gradient-to-r from-slate-200 via-slate-100 to-slate-200 rounded w-40"></div>
+          <div className="h-8 bg-gradient-to-r from-slate-200 via-slate-100 to-slate-200 rounded w-full"></div>
+          <div className="h-4 bg-gradient-to-r from-slate-200 via-slate-100 to-slate-200 rounded w-3/4"></div>
+        </div>
+      </div>
+    );
+  }
   if (error)
     return (
       <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3">
@@ -57,6 +68,13 @@ export default function ResultsPage() {
 
   return (
     <div className="space-y-6 max-w-4xl">
+      <nav aria-label="Breadcrumb" className="text-sm text-slate-500">
+        <Link href="/candidates" className="hover:text-slate-700 hover:underline">
+          Candidates
+        </Link>
+        <span className="mx-2">/</span>
+        <span className="text-slate-900 font-medium">Results</span>
+      </nav>
       <div className="flex justify-between items-center">
         <h1 className="text-2xl font-bold text-slate-900">Assessment Results</h1>
         <button
@@ -69,7 +87,7 @@ export default function ResultsPage() {
 
       {/* DISC Profile Card */}
       <div className="rounded-lg border border-slate-200 bg-white/90 backdrop-blur-sm p-6 space-y-4 animate-fade-in-up">
-        <div className="grid grid-cols-3 gap-4">
+        <div className="grid grid-cols-3 gap-4 items-center">
           <div>
             <p className="text-xs text-slate-600 mb-1">Primary DISC Style</p>
             <p className="text-3xl font-bold text-slate-900">
@@ -82,11 +100,25 @@ export default function ResultsPage() {
               {full.disc_profile?.secondary || '—'}
             </p>
           </div>
-          <div>
+          <div className="flex flex-col items-center">
             <p className="text-xs text-slate-600 mb-1">Confidence</p>
-            <p className="text-3xl font-bold text-slate-900">
-              {discPct !== null ? `${discPct}%` : '—'}
-            </p>
+            {discPct !== null ? (
+              <div
+                className="relative h-20 w-20"
+                role="img"
+                aria-label={`Confidence ${discPct}%`}
+                style={{
+                  background: `conic-gradient(#4f46e5 ${discPct * 3.6}deg, #e2e8f0 0deg)`,
+                  borderRadius: '9999px',
+                }}
+              >
+                <div className="absolute inset-1.5 rounded-full bg-white flex items-center justify-center">
+                  <span className="text-lg font-bold text-slate-900">{discPct}%</span>
+                </div>
+              </div>
+            ) : (
+              <p className="text-3xl font-bold text-slate-900">—</p>
+            )}
           </div>
         </div>
         {full.disc_profile?.rationale && (

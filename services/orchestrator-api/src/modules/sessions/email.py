@@ -1,5 +1,7 @@
 import logging
+import os
 import smtplib
+from email.mime.image import MIMEImage
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 
@@ -7,13 +9,51 @@ from src.config import settings
 
 logger = logging.getLogger(__name__)
 
-_BODY_TEMPLATE = """\
+_LOGO_CID = "fidelitus-logo"
+_LOGO_PATH = os.path.abspath(
+    os.path.join(os.path.dirname(__file__), "..", "..", "..", "..", "..", "apps", "console-web", "public", "logo.png")
+)
+
+
+def _load_logo_bytes() -> bytes | None:
+    """Read the brand logo once per call so the email always embeds the current file."""
+    try:
+        with open(_LOGO_PATH, "rb") as f:
+            return f.read()
+    except OSError:
+        logger.warning("logo file not found at %s — sending emails without logo image", _LOGO_PATH)
+        return None
+
+
+_EMAIL_WRAPPER = f"""\
+<div style="background-color:#f1f5f9;padding:32px 16px;font-family:Arial,Helvetica,sans-serif;">
+  <table role="presentation" width="100%" style="max-width:480px;margin:0 auto;background:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #e2e8f0;box-shadow:0 2px 8px rgba(15,23,42,0.08);">
+    <tr>
+      <td align="center" style="background-color:#0f172a;padding:24px;">
+        <img src="cid:{_LOGO_CID}" alt="Fidelitus HR Labs" width="160" style="display:block;max-width:160px;height:auto;" />
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:32px 28px;color:#0f172a;font-size:15px;line-height:1.6;">
+        {{body}}
+      </td>
+    </tr>
+  </table>
+</div>
+"""
+
+_BODY_TEMPLATE = _EMAIL_WRAPPER.format(body="""\
 <p>Hi,</p>
 <p>You have been invited to complete an assessment for <strong>{job_title}</strong>.</p>
 <p>Duration: {duration_minutes} minutes.</p>
-<p><a href="{link}">Click here to start your assessment</a></p>
-<p>This link is valid for 15 minutes from the time of clicking.</p>
-"""
+<p style="text-align:center;margin:28px 0;">
+  <a href="{link}" style="background-color:#4f46e5;color:#ffffff;text-decoration:none;
+     padding:12px 28px;border-radius:8px;font-weight:bold;display:inline-block;">
+    Start Your Assessment
+  </a>
+</p>
+<p style="color:#64748b;font-size:13px;">This link is valid for 15 minutes from the time of clicking.</p>
+""")
 
 
 def send_invite_email(
@@ -45,7 +85,9 @@ _DECISION_BODY = {
 
 def send_decision_email(to: str, job_title: str, decision: str) -> bool:
     """Notify a candidate of the outcome of the AI assessment stage. Non-fatal by design."""
-    body_html = _DECISION_BODY.get(decision, _DECISION_BODY["hold"]).format(job_title=job_title)
+    body_html = _EMAIL_WRAPPER.format(
+        body=_DECISION_BODY.get(decision, _DECISION_BODY["hold"]).format(job_title=job_title)
+    )
     subject = _DECISION_SUBJECT.get(decision, _DECISION_SUBJECT["hold"]).format(job_title=job_title)
     return _send_email(to, subject, body_html)
 
@@ -64,11 +106,22 @@ def _send_email(to: str, subject: str, body_html: str) -> bool:
 
 
 def _send_via_smtp(to: str, subject: str, body_html: str) -> bool:
-    msg = MIMEMultipart("alternative")
+    msg = MIMEMultipart("related")
     msg["Subject"] = subject
     msg["From"] = settings.SMTP_FROM
     msg["To"] = to
-    msg.attach(MIMEText(body_html, "html"))
+
+    alt = MIMEMultipart("alternative")
+    alt.attach(MIMEText(body_html, "html"))
+    msg.attach(alt)
+
+    logo_bytes = _load_logo_bytes()
+    if logo_bytes:
+        logo_part = MIMEImage(logo_bytes)
+        logo_part.add_header("Content-ID", f"<{_LOGO_CID}>")
+        logo_part.add_header("Content-Disposition", "inline", filename="logo.png")
+        msg.attach(logo_part)
+
     try:
         with smtplib.SMTP(settings.SMTP_HOST, settings.SMTP_PORT) as smtp:
             smtp.starttls()
@@ -82,15 +135,29 @@ def _send_via_smtp(to: str, subject: str, body_html: str) -> bool:
 
 
 def _send_via_sendgrid(to: str, subject: str, body_html: str) -> bool:
+    import base64
     import json as _json
     import urllib.error
     import urllib.request
-    payload = _json.dumps({
+
+    body: dict = {
         "personalizations": [{"to": [{"email": to}]}],
         "from": {"email": settings.SMTP_FROM},
         "subject": subject,
         "content": [{"type": "text/html", "value": body_html}],
-    }).encode()
+    }
+
+    logo_bytes = _load_logo_bytes()
+    if logo_bytes:
+        body["attachments"] = [{
+            "content": base64.b64encode(logo_bytes).decode(),
+            "type": "image/png",
+            "filename": "logo.png",
+            "disposition": "inline",
+            "content_id": _LOGO_CID,
+        }]
+
+    payload = _json.dumps(body).encode()
     req = urllib.request.Request(
         "https://api.sendgrid.com/v3/mail/send",
         data=payload,

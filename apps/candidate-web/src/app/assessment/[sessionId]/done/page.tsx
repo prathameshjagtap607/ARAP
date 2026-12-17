@@ -3,6 +3,14 @@ import { useEffect } from "react";
 import Image from "next/image";
 import { useSession } from "@/context/SessionContext";
 
+const CONFETTI_PIECES = [
+  { x: "-60px", y: "-70px", color: "#34d399", delay: "0s" },
+  { x: "-30px", y: "-85px", color: "#fbbf24", delay: "0.05s" },
+  { x: "0px", y: "-90px", color: "#60a5fa", delay: "0.1s" },
+  { x: "30px", y: "-85px", color: "#f472b6", delay: "0.05s" },
+  { x: "60px", y: "-70px", color: "#34d399", delay: "0s" },
+];
+
 export default function SubmittedPage() {
   const { state } = useSession();
   const jobTitle = state.session?.job_title ?? "Your Assessment";
@@ -28,6 +36,20 @@ export default function SubmittedPage() {
       <div className="max-w-lg w-full animate-fade-in-up">
         <div className="relative overflow-hidden rounded-2xl border border-white/40 bg-white/80 backdrop-blur-md shadow-xl shadow-slate-200/50 px-8 py-10 text-center space-y-6">
           <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-400 via-emerald-600 to-emerald-400" aria-hidden="true" />
+          <div className="pointer-events-none absolute inset-x-0 top-10 flex justify-center" aria-hidden="true">
+            {CONFETTI_PIECES.map((piece, i) => (
+              <span
+                key={i}
+                className="absolute h-2 w-2 rounded-sm animate-confetti-burst"
+                style={{
+                  backgroundColor: piece.color,
+                  ["--confetti-x" as string]: piece.x,
+                  ["--confetti-y" as string]: piece.y,
+                  animationDelay: piece.delay,
+                }}
+              />
+            ))}
+          </div>
           <div
             className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl
                        bg-gradient-to-br from-emerald-600 to-emerald-500 text-white shadow-md

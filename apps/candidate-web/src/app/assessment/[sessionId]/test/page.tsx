@@ -1,6 +1,7 @@
 "use client";
 
 import { useParams, useRouter } from "next/navigation";
+import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { apiFetch } from "@/lib/api";
 import { useSession } from "@/context/SessionContext";
@@ -196,7 +197,16 @@ export default function QuestionPage() {
   const timerWarning = secondsLeft !== null && secondsLeft <= 60;
 
   return (
-    <main id="main-content" className="flex min-h-screen flex-col px-6 py-8 max-w-2xl mx-auto">
+    <main id="main-content" className="relative flex min-h-screen flex-col items-center px-6 py-8 overflow-hidden">
+      <Image
+        src="/candidate-bg.png"
+        alt=""
+        fill
+        priority
+        aria-hidden="true"
+        className="object-cover -z-10 animate-[slow-pan_20s_ease-in-out_infinite]"
+      />
+      <div className="flex w-full max-w-2xl flex-col rounded-2xl border border-white/40 bg-white/80 backdrop-blur-md shadow-xl shadow-slate-200/50 px-6 py-8 animate-fade-in-up">
       {/* Timer */}
       <div className="flex justify-between items-center mb-6">
         <span className="text-sm text-slate-600">
@@ -221,6 +231,23 @@ export default function QuestionPage() {
             </div>
           </>
         )}
+      </div>
+
+      {/* Progress bar */}
+      <div
+        role="progressbar"
+        aria-valuenow={state.currentIndex + 1}
+        aria-valuemin={1}
+        aria-valuemax={questions.length}
+        aria-label="Assessment progress"
+        className="h-1.5 w-full rounded-full bg-slate-200 overflow-hidden mb-6"
+      >
+        <div
+          className="h-full rounded-full bg-gradient-to-r from-slate-600 to-slate-900 transition-all duration-300"
+          style={{
+            width: questions.length > 0 ? `${((state.currentIndex + 1) / questions.length) * 100}%` : "0%",
+          }}
+        />
       </div>
 
       {/* Question pill nav */}
@@ -265,7 +292,7 @@ export default function QuestionPage() {
                 <label
                   key={key}
                   className="flex items-center gap-3 p-3 rounded-lg border border-slate-200
-                             cursor-pointer hover:border-slate-400
+                             cursor-pointer transition-colors duration-200 hover:border-slate-400
                              has-[:checked]:border-slate-900 has-[:checked]:bg-slate-50"
                 >
                   <input
@@ -292,7 +319,7 @@ export default function QuestionPage() {
                 type="text"
                 defaultValue={state.answers[current.id] ?? ""}
                 onBlur={(e) => saveAnswer(current.id, e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-4 py-2 text-slate-900
+                className="w-full rounded-lg border border-slate-300 px-4 py-2 text-slate-900 transition-colors duration-200
                            focus:outline focus:outline-2 focus:outline-slate-900"
               />
             </div>
@@ -308,7 +335,7 @@ export default function QuestionPage() {
                 rows={6}
                 defaultValue={state.answers[current.id] ?? ""}
                 onBlur={(e) => saveAnswer(current.id, e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-4 py-2 text-slate-900
+                className="w-full rounded-lg border border-slate-300 px-4 py-2 text-slate-900 transition-colors duration-200
                            focus:outline focus:outline-2 focus:outline-slate-900 resize-y"
               />
             </div>
@@ -331,7 +358,7 @@ export default function QuestionPage() {
                   rows={6}
                   defaultValue={state.answers[current.id] ?? ""}
                   onBlur={(e) => saveAnswer(current.id, e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-4 py-2 text-slate-900
+                  className="w-full rounded-lg border border-slate-300 px-4 py-2 text-slate-900 transition-colors duration-200
                              focus:outline focus:outline-2 focus:outline-slate-900 resize-y"
                 />
               </div>
@@ -492,7 +519,7 @@ export default function QuestionPage() {
                   rows={4}
                   defaultValue={state.reflectionTexts[current.id] ?? ""}
                   onBlur={(e) => saveReflectionText(current.id, e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-4 py-2 text-slate-900
+                  className="w-full rounded-lg border border-slate-300 px-4 py-2 text-slate-900 transition-colors duration-200
                              focus:outline focus:outline-2 focus:outline-slate-900 resize-y"
                 />
                 {savingReflection[current.id] && (
@@ -543,6 +570,7 @@ export default function QuestionPage() {
             {state.submitting ? "Submitting…" : "Submit Assessment"}
           </button>
         )}
+      </div>
       </div>
     </main>
   );

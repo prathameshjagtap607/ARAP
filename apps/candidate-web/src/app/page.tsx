@@ -40,6 +40,9 @@ export default function Home() {
           </div>
 
           <div className="space-y-2">
+            <span className="inline-flex items-center rounded-full bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700">
+              Assessment Portal
+            </span>
             <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
               DISC Candidate Portal
             </h1>

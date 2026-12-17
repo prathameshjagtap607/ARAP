@@ -76,6 +76,16 @@ export function Sidebar() {
           );
         })}
       </nav>
+      {user && (
+        <div className="px-4 py-3 border-t border-slate-700/60 flex items-center gap-2.5">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-600 text-white text-xs font-bold uppercase">
+            {role.slice(0, 2)}
+          </span>
+          <span className="text-xs font-medium text-slate-300 capitalize truncate">
+            {role.replace('_', ' ')}
+          </span>
+        </div>
+      )}
     </aside>
   );
 }

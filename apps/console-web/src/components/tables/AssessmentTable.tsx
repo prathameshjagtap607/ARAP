@@ -92,6 +92,12 @@ export default function AssessmentTable({
               </td>
               <td className="px-6 py-4 text-right space-x-2">
                 <Link
+                  href={`/assessments/${assessment.id}/edit`}
+                  className="inline-block text-xs font-semibold text-slate-700 hover:text-white bg-slate-100 hover:bg-slate-700 border border-slate-200 rounded-lg px-3 py-1.5 transition-all active:scale-95"
+                >
+                  Edit
+                </Link>
+                <Link
                   href={`/assessments/${assessment.id}/invite`}
                   className="inline-block text-xs font-semibold text-emerald-700 hover:text-white bg-emerald-50 hover:bg-emerald-600 border border-emerald-200 rounded-lg px-3 py-1.5 transition-all active:scale-95"
                 >

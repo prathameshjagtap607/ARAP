@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from src.config import settings
 
-engine = create_engine(settings.DATABASE_URL)
+engine = create_engine(settings.DATABASE_URL, pool_pre_ping=True)
 SessionLocal = sessionmaker(engine)
 
 _redis_client: redis_lib.Redis | None = None
