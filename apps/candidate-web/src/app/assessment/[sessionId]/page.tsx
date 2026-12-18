@@ -57,7 +57,7 @@ export default function LoginPage() {
       />
       <div className="max-w-lg w-full animate-fade-in-up">
         <div className="relative overflow-hidden rounded-2xl border border-white/40 bg-white/80 backdrop-blur-md shadow-xl shadow-slate-200/50 px-8 py-10 text-center space-y-6">
-          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-indigo-400 via-indigo-600 to-indigo-400" aria-hidden="true" />
+          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-400 via-brand-600 to-brand-400" aria-hidden="true" />
           <div
             className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl
                        bg-gradient-to-br from-slate-900 to-slate-700 text-white shadow-md"
@@ -97,9 +97,9 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-lg bg-slate-900 px-6 py-3 text-white font-medium
-                         transition-colors hover:bg-slate-800
-                         disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-slate-900"
+              className="w-full rounded-lg bg-brand-600 px-6 py-3 text-white font-medium
+                         transition-colors hover:bg-brand-700
+                         disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-brand-600"
             >
               {loading ? "Verifying…" : "Continue"}
             </button>

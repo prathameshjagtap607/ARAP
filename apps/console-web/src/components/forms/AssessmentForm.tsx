@@ -224,7 +224,7 @@ export default function AssessmentForm({
         <button
           type="submit"
           disabled={loading}
-          className="px-6 py-2 bg-slate-900 text-white font-medium rounded-lg hover:bg-slate-800 active:scale-95 disabled:opacity-50 disabled:active:scale-100 transition-all focus:outline focus:outline-2 focus:outline-offset-2"
+          className="px-6 py-2 bg-brand-600 text-white font-medium rounded-lg hover:bg-brand-700 active:scale-95 disabled:opacity-50 disabled:active:scale-100 transition-all focus:outline focus:outline-2 focus:outline-offset-2"
         >
           {loading ? 'Saving...' : isEditing ? 'Update Assessment' : 'Create Assessment'}
         </button>

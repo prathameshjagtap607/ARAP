@@ -52,7 +52,7 @@ _BODY_TEMPLATE = _EMAIL_WRAPPER.format(body="""\
     Start Your Assessment
   </a>
 </p>
-<p style="color:#64748b;font-size:13px;">This link is valid for 15 minutes from the time of clicking.</p>
+<p style="color:#64748b;font-size:13px;">This link is valid for 30 minutes from the time of clicking.</p>
 """)
 
 

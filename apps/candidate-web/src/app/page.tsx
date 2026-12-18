@@ -16,7 +16,7 @@ export default function Home() {
       />
       <div className="max-w-lg w-full animate-fade-in-up">
         <div className="relative overflow-hidden rounded-2xl border border-white/40 bg-white/80 backdrop-blur-md shadow-xl shadow-slate-200/50 px-8 py-10 text-center space-y-6">
-          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-indigo-400 via-indigo-600 to-indigo-400" aria-hidden="true" />
+          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-400 via-brand-600 to-brand-400" aria-hidden="true" />
           <div
             className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl
                        bg-gradient-to-br from-slate-900 to-slate-700 text-white shadow-md
@@ -40,7 +40,7 @@ export default function Home() {
           </div>
 
           <div className="space-y-2">
-            <span className="inline-flex items-center rounded-full bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700">
+            <span className="inline-flex items-center rounded-full bg-brand-50 px-3 py-1 text-xs font-medium text-brand-700">
               Assessment Portal
             </span>
             <h1 className="text-2xl font-semibold tracking-tight text-slate-900">

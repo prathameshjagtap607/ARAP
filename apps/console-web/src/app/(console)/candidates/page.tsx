@@ -218,7 +218,7 @@ export default function CandidatesPage() {
                   <td className="px-6 py-4 text-sm text-slate-600 text-right">
                     {formatDate(session.submitted_at || '')}
                   </td>
-                  <td className="px-6 py-4 text-right space-x-3">
+                  <td className="px-6 py-4 text-right space-x-3 whitespace-nowrap">
                     {session.status === 'completed' && (
                       <Link
                         href={`/candidates/${session.id}/results`}

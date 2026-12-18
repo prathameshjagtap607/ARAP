@@ -98,7 +98,13 @@ def candidate_verify_token(body: CandidateVerifyRequest, db: Session = Depends(g
         "org_id": str(session.org_id),
         "assessment_session_id": str(session.id),
     }
-    return TokenResponse(access_token=token_utils.create_access_token(payload))
+    # Exam session token must outlive the full assessment, not just the short
+    # one-time email-link window — otherwise refreshing mid-exam gets a stale
+    # token and silently loses the candidate's progress view.
+    exam_minutes = (session.time_budget_seconds // 60) + 10
+    return TokenResponse(
+        access_token=token_utils.create_access_token(payload, expires_minutes=exam_minutes)
+    )
 
 
 @router.post("/client/request-token", response_model=ClientTokenResponse)

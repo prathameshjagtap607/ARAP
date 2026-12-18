@@ -155,7 +155,7 @@ export default function StatusPage() {
               <div className="pt-4">
                 <a
                   href="/assessment"
-                  className="inline-block px-6 py-3 bg-slate-900 text-white font-medium rounded-lg hover:bg-slate-800 transition-colors focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-slate-900"
+                  className="inline-block px-6 py-3 bg-brand-600 text-white font-medium rounded-lg hover:bg-brand-700 transition-colors focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-brand-600"
                 >
                   Return to Assessment
                 </a>
@@ -182,7 +182,7 @@ export default function StatusPage() {
               <div className="pt-4">
                 <a
                   href="/assessment"
-                  className="inline-block px-6 py-3 bg-slate-900 text-white font-medium rounded-lg hover:bg-slate-800 transition-colors focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-slate-900"
+                  className="inline-block px-6 py-3 bg-brand-600 text-white font-medium rounded-lg hover:bg-brand-700 transition-colors focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-brand-600"
                 >
                   Start Assessment
                 </a>
@@ -228,7 +228,7 @@ export default function StatusPage() {
               </div>
               <div className="w-full bg-slate-200 rounded-full h-2">
                 <div
-                  className="bg-slate-900 h-2 rounded-full transition-all"
+                  className="bg-brand-600 h-2 rounded-full transition-all"
                   style={{
                     width: `${
                       (session.questions.filter((q) => q.answer_text).length /

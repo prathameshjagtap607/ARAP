@@ -16,9 +16,10 @@ def _sha256(value: str) -> str:
     return hashlib.sha256(value.encode()).hexdigest()
 
 
-def create_access_token(payload: dict) -> str:
+def create_access_token(payload: dict, expires_minutes: int | None = None) -> str:
     data = payload.copy()
-    data["exp"] = datetime.now(UTC) + timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
+    minutes = expires_minutes if expires_minutes is not None else settings.ACCESS_TOKEN_EXPIRE_MINUTES
+    data["exp"] = datetime.now(UTC) + timedelta(minutes=minutes)
     data["type"] = "access"
     return jwt.encode(data, settings.JWT_SECRET_KEY, algorithm=settings.JWT_ALGORITHM)
 

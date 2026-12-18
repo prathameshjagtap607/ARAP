@@ -63,7 +63,7 @@ export default function ConsentPage() {
       />
       <div className="max-w-lg w-full animate-fade-in-up">
         <div className="relative overflow-hidden rounded-2xl border border-white/40 bg-white/80 backdrop-blur-md shadow-xl shadow-slate-200/50 px-8 py-10 space-y-6">
-          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-indigo-400 via-indigo-600 to-indigo-400" aria-hidden="true" />
+          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-400 via-brand-600 to-brand-400" aria-hidden="true" />
           <div className="space-y-3 text-center">
             <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
               {session?.job_title ?? "Assessment"}
@@ -120,9 +120,9 @@ export default function ConsentPage() {
           <button
             onClick={handleStart}
             disabled={!agreed || !agreedData || loading}
-            className="w-full rounded-lg bg-slate-900 px-6 py-3 text-white font-medium
-                       transition-all hover:bg-slate-800 active:scale-[0.97]
-                       disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100 disabled:hover:bg-slate-900"
+            className="w-full rounded-lg bg-brand-600 px-6 py-3 text-white font-medium
+                       transition-all hover:bg-brand-700 active:scale-[0.97]
+                       disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100 disabled:hover:bg-brand-600"
           >
             {loading ? "Starting…" : "Start Assessment"}
           </button>
